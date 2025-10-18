@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roupas de Academia | Lla Morselle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variáveis de cores */
+        :root {
+            --rosa-claro: #f8e2e7;
+            --rosa-medio: #e6b8c9;
+            --rosa-escuro: #d48aa5;
+            --rosa-neutro: #c98396;
+            --cinza-claro: #f9f9f9;
+            --cinza-escuro: #333333;
+            --branco: #ffffff;
+            --whatsapp: #25D366;
+            --verde-fitness: #4CAF50;
+            --roxo-fitness: #9C27B0;
+            --azul-fitness: #2196F3;
+        }
+
+        /* Reset e estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--branco);
+            color: var(--cinza-escuro);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--rosa-escuro);
+            color: var(--branco);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background-color: var(--rosa-neutro);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+        .btn-fitness {
+            background-color: var(--verde-fitness);
+        }
+
+        .btn-fitness:hover {
+            background-color: #3d8b40;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--branco);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--rosa-neutro);
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .nav-menu a {
+            color: var(--cinza-escuro);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--rosa-escuro);
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-icons i {
+            font-size: 20px;
+            margin-left: 15px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .header-icons i:hover {
+            color: var(--rosa-escuro);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section Academia */
+        .fitness-hero {
+            background: linear-gradient(to right, rgba(76, 175, 80, 0.8), rgba(156, 39, 176, 0.7)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            color: var(--branco);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .fitness-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .fitness-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--branco);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .fitness-hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Filtros */
+        .filters {
+            background-color: var(--cinza-claro);
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background-color: var(--branco);
+            border: 2px solid var(--verde-fitness);
+            color: var(--cinza-escuro);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--verde-fitness);
+            color: var(--branco);
+        }
+
+        /* Grid de Produtos Fitness */
+        .fitness-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .fitness-card {
+            background-color: var(--branco);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .fitness-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .fitness-img {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .fitness-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--verde-fitness);
+            color: var(--branco);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .fitness-content {
+            padding: 20px;
+        }
+
+        .fitness-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--rosa-neutro);
+        }
+
+        .fitness-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .fitness-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .fitness-type, .fitness-fabric {
+            background-color: var(--cinza-claro);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .fitness-type {
+            color: var(--verde-fitness);
+        }
+
+        .fitness-fabric {
+            color: var(--rosa-neutro);
+        }
+
+        .fitness-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .fitness-features li {
+            padding: 0.3rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .fitness-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--verde-fitness);
+            font-weight: bold;
+        }
+
+        .fitness-price {
+            font-weight: bold;
+            color: var(--rosa-escuro);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .fitness-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Tamanhos */
+        .sizes {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            justify-content: center;
+        }
+
+        .size-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--verde-fitness);
+            background-color: var(--branco);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .size-btn:hover, .size-btn.active {
+            background-color: var(--verde-fitness);
+            color: var(--branco);
+        }
+
+        /* Seção de Benefícios */
+        .benefits-section {
+            background: linear-gradient(135deg, var(--cinza-claro) 0%, var(--branco) 100%);
+            padding: 80px 0;
+            margin: 60px 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--branco);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            color: var(--verde-fitness);
+            margin-bottom: 20px;
+        }
+
+        .benefit-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--rosa-neutro);
+        }
+
+        .benefit-description {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Seção de CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--roxo-fitness) 0%, var(--azul-fitness) 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: var(--branco);
+            margin: 60px 0;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-description {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--whatsapp);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            z-index: 99;
+            transition: all 0.3s ease;
+        }
+
+        .floating-whatsapp:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--cinza-escuro);
+            color: var(--branco);
+            padding: 60px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--rosa-medio);
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--rosa-medio);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--rosa-medio);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            text-align: center;
+            line-height: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--rosa-medio);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--branco);
+                width: 100%;
+                height: calc(100vh - 80px);
+                padding: 20px;
+                transition: all 0.5s ease;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 15px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .fitness-hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .fitness-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fitness-hero {
+                height: 50vh;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .fitness-hero h1 {
+                font-size: 2rem;
+            }
+
+            .fitness-hero p {
+                font-size: 1rem;
+            }
+            
+            .floating-whatsapp {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .cta-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Lla Morselle</a>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="academia.html" class="active">Academia</a></li>
+                    <li><a href="blusas.html">Blusas</a></li>
+                    <li><a href="vestidos.html">Vestidos</a></li>
+                    <li><a href="elegante.html">Elegante</a></li>
+                    <li><a href="calçados.html">Calçados</a></li>
+                    <li><a href="joias.html">Joias</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-shopping-bag"></i>
+                <i class="fas fa-user"></i>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Academia -->
+    <section class="fitness-hero">
+        <div class="container fitness-hero-content">
+            <h1>Coleção Fitness</h1>
+            <p>Desempenho máximo com estilo. Tecnologia, conforto e design para seus melhores treinos.</p>
+            <a href="#produtos" class="btn btn-fitness">Explorar Coleção</a>
+        </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="filters">
+        <div class="container filter-container">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="leggings">Leggings</button>
+            <button class="filter-btn" data-filter="top">Tops</button>
+            <button class="filter-btn" data-filter="conjunto">Conjuntos</button>
+            <button class="filter-btn" data-filter="shorts">Shorts</button>
+            <button class="filter-btn" data-filter="moletom">Moletons</button>
+            <button class="filter-btn" data-filter="acessorios">Acessórios</button>
+        </div>
+    </section>
+
+    <!-- Grid de Produtos Fitness -->
+    <section class="container" id="produtos">
+        <div class="fitness-grid">
+            <!-- Produto 1 -->
+            <div class="fitness-card" data-category="leggings">
+                <div class="fitness-img" style="background-image: url('https://images.unsplash.com/photo-1506629905607-e1af83fba6dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="fitness-tag">Mais Vendido</span>
+                </div>
+                <div class="fitness-content">
+                    <h3 class="fitness-title">Legging Alta Compressão</h3>
+                    <p class="fitness-description">Suporte máximo e conforto durante os treinos mais intensos.</p>
+                    <div class="fitness-details">
+                        <span class="fitness-type">Legging</span>
+                        <span class="fitness-fabric">Dry-Fit</span>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">P</button>
+                        <button class="size-btn active">M</button>
+                        <button class="size-btn">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="fitness-features">
+                        <li>Alta compressão muscular</li>
+                        <li>Tecido respirável</li>
+                        <li>Cintura alta</li>
+                        <li>Secagem rápida</li>
+                    </ul>
+                    <div class="fitness-price">R$ 129,90</div>
+                    <div class="fitness-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre a Legging Alta Compressão" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 2 -->
+            <div class="fitness-card" data-category="top">
+                <div class="fitness-img" style="background-image: url('https://images.unsplash.com/photo-1591369822096-ffd140ec948f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="fitness-tag">Novo</span>
+                </div>
+                <div class="fitness-content">
+                    <h3 class="fitness-title">Top Esportivo com Sustentação</h3>
+                    <p class="fitness-description">Conforto e segurança para atividades de alto impacto.</p>
+                    <div class="fitness-details">
+                        <span class="fitness-type">Top</span>
+                        <span class="fitness-fabric">Poliamida</span>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">P</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn active">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="fitness-features">
+                        <li>Alta sustentação</li>
+                        <li>Alças ajustáveis</li>
+                        <li>Tecido elástico</li>
+                        <li>Design moderno</li>
+                    </ul>
+                    <div class="fitness-price">R$ 89,90</div>
+                    <div class="fitness-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre o Top Esportivo com Sustentação" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 3 -->
+            <div class="fitness-card" data-category="conjunto">
+                <div class="fitness-img" style="background-image: url('https://images.unsplash.com/photo-1595078475328-1ab05d0a6a0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="fitness-tag">Conjunto</span>
+                </div>
+                <div class="fitness-content">
+                    <h3 class="fitness-title">Conjunto Fitness Básico</h3>
+                    <p class="fitness-description">Conjunto completo para treinos do dia a dia com máximo conforto.</p>
+                    <div class="fitness-details">
+                        <span class="fitness-type">Conjunto</span>
+                        <span class="fitness-fabric">Algodão</span>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">P</button>
+                        <button class="size-btn active">M</button>
+                        <button class="size-btn">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="fitness-features">
+                        <li>Top + Legging</li>
+                        <li>Tecido macio</li>
+                        <li>Conforto garantido</li>
+                        <li>Várias cores</li>
+                    </ul>
+                    <div class="fitness-price">R$ 159,90</div>
+                    <div class="fitness-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre o Conjunto Fitness Básico" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 4 -->
+            <div class="fitness-card" data-category="shorts">
+                <div class="fitness-img" style="background-image: url('https://images.unsplash.com/photo-1591369822096-ffd140ec948f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="fitness-tag">Verão</span>
+                </div>
+                <div class="fitness-content">
+                    <h3 class="fitness-title">Short de Compressão</h3>
+                    <p class="fitness-description">Ideal para corridas e treinos de perna com máxima liberdade de movimento.</p>
+                    <div class="fitness-details">
+                        <span class="fitness-type">Short</span>
+                        <span class="fitness-fabric">Dry-Fit</span>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn active">P</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="fitness-features">
+                        <li>Compressão muscular</li>
+                        <li>Bolsos laterais</li>
+                        <li>Secagem rápida</li>
+                        <li>Barras reflexivas</li>
+                    </ul>
+                    <div class="fitness-price">R$ 79,90</div>
+                    <div class="fitness-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre o Short de Compressão" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 5 -->
+            <div class="fitness-card" data-category="moletom">
+                <div class="fitness-img" style="background-image: url('https://images.unsplash.com/photo-1556821840-3a63f95609a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="fitness-tag">Inverno</span>
+                </div>
+                <div class="fitness-content">
+                    <h3 class="fitness-title">Moletom com Capuz</h3>
+                    <p class="fitness-description">Perfeito para treinos ao ar livre em dias frios ou para o pós-treino.</p>
+                    <div class="fitness-details">
+                        <span class="fitness-type">Moletom</span>
+                        <span class="fitness-fabric">Algodão</span>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">P</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn active">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="fitness-features">
+                        <li>Tecido fleece</li>
+                        <li>Capuz com cordão</li>
+                        <li>Bolsos kanguru</li>
+                        <li>Conforto térmico</li>
+                    </ul>
+                    <div class="fitness-price">R$ 119,90</div>
+                    <div class="fitness-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre o Moletom com Capuz" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 6 -->
+            <div class="fitness-card" data-category="acessorios">
+                <div class="fitness-img" style="background-image: url('https://images.unsplash.com/photo-1594736797933-d0e2136da2d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="fitness-tag">Acessório</span>
+                </div>
+                <div class="fitness-content">
+                    <h3 class="fitness-title">Faixa de Cabelo Esportiva</h3>
+                    <p class="fitness-description">Mantenha o cabelo no lugar durante os treinos mais intensos.</p>
+                    <div class="fitness-details">
+                        <span class="fitness-type">Acessório</span>
+                        <span class="fitness-fabric">Microfibra</span>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">Único</button>
+                    </div>
+                    <ul class="fitness-features">
+                        <li>Absorve o suor</li>
+                        <li>Não marca o cabelo</li>
+                        <li>Elástico suave</li>
+                        <li>Várias cores</li>
+                    </ul>
+                    <div class="fitness-price">R$ 24,90</div>
+                    <div class="fitness-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre a Faixa de Cabelo Esportiva" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 7 -->
+            <div class="fitness-card" data-category="leggings">
+                <div class="fitness-img" style="background-image: url('https://images.unsplash.com/photo-1506629905607-e1af83fba6dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="fitness-tag">Tecnologia</span>
+                </div>
+                <div class="fitness-content">
+                    <h3 class="fitness-title">Legging Térmica</h3>
+                    <p class="fitness-description">Proteção térmica para treinos em ambientes frios sem perder o estilo.</p>
+                    <div class="fitness-details">
+                        <span class="fitness-type">Legging</span>
+                        <span class="fitness-fabric">Térmico</span>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">P</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn">G</button>
+                        <button class="size-btn active">GG</button>
+                    </div>
+                    <ul class="fitness-features">
+                        <li>Isolamento térmico</li>
+                        <li>Transpirabilidade</li>
+                        <li>Proteção UV</li>
+                        <li>Secagem rápida</li>
+                    </ul>
+                    <div class="fitness-price">R$ 149,90</div>
+                    <div class="fitness-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre a Legging Térmica" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 8 -->
+            <div class="fitness-card" data-category="top">
+                <div class="fitness-img" style="background-image: url('https://images.unsplash.com/photo-1591369822096-ffd140ec948f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="fitness-tag">Yoga</span>
+                </div>
+                <div class="fitness-content">
+                    <h3 class="fitness-title">Top Cropped Yoga</h3>
+                    <p class="fitness-description">Conforto e liberdade para práticas de yoga e pilates.</p>
+                    <div class="fitness-details">
+                        <span class="fitness-type">Top</span>
+                        <span class="fitness-fabric">Algodão</span>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn active">P</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="fitness-features">
+                        <li>Modelo cropped</li>
+                        <li>Suave na pele</li>
+                        <li>Costuras planas</li>
+                        <li>Ampla mobilidade</li>
+                    </ul>
+                    <div class="fitness-price">R$ 69,90</div>
+                    <div class="fitness-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre o Top Cropped Yoga" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Benefícios -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px; font-size: 2.5rem; color: var(--rosa-neutro);">
+                Por que escolher nossa coleção fitness?
+            </h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3 class="benefit-title">Tecidos Tecnológicos</h3>
+                    <p class="benefit-description">Materiais com tecnologia dry-fit que mantêm você seca e confortável durante todo o treino.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3 class="benefit-title">Conforto Superior</h3>
+                    <p class="benefit-description">Costuras especiais e modelagem anatômica para máxima liberdade de movimento.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="benefit-title">Design Moderno</h3>
+                    <p class="benefit-description">Estampas exclusivas e cores vibrantes para você treinar com estilo e atitude.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="benefit-title">Sustentabilidade</h3>
+                    <p class="benefit-description">Materiais ecológicos e processos de produção conscientes com o meio ambiente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de CTA -->
+    <section class="cta-section">
+        <div class="container cta-content">
+            <h2 class="cta-title">Pronta para Transformar seus Treinos?</h2>
+            <p class="cta-description">Junte-se a milhares de mulheres que já descobriram o poder de treinar com conforto e estilo.</p>
+            <a href="https://wa.me/5591989444963?text=Olá! Gostaria de fazer um pedido da coleção fitness" class="btn btn-whatsapp" style="font-size: 1.2rem; padding: 15px 30px;">
+                <i class="fab fa-whatsapp"></i> Fazer Pedido Agora
+            </a>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre as roupas de academia Lla Morselle" class="floating-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h4>Lla Morselle</h4>
+                    <p>Oferecemos as melhores roupas e acessórios femininos com qualidade excepcional e estilo incomparável.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/17NTjVLAwq/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/llamorselle?igsh=MTJqZWQ3enJ0eHJiag=="><i class="fab fa-instagram"></i></a>
+                        <a href="https://pin.it/4Aioolpb5"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Comprar</h4>
+                    <ul>
+                        <li><a href="academia.html">Roupas de Academia</a></li>
+                        <li><a href="blusas.html">Blusas</a></li>
+                        <li><a href="vestidos.html">Vestidos</a></li>
+                        <li><a href="elegante.html">Roupas Elegantes</a></li>
+                        <li><a href="joias.html">Joias</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Informações</h4>
+                    <ul>
+                        <li><a href="termos.html">Sobre Nós</a></li>
+                        <li><a href="termos.html">Trocas e Devoluções</a></li>
+                        <li><a href="termos.html">Entregas</a></li>
+                        <li><a href="termos.html">Política de Privacidade</a></li>
+                        <li><a href="termos.html">Termos e Condições</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Trav. Liberato de castro, 207, Belem/PA</li>
+                        <li><i class="fas fa-phone"></i> (91) 98944-4963</li>
+                        <li><i class="fas fa-envelope"></i> lohanysilva095@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Lla Morselle - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu responsivo
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Filtro de produtos
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const fitnessCards = document.querySelectorAll('.fitness-card');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove a classe active de todos os botões
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Adiciona a classe active ao botão clicado
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                
+                fitnessCards.forEach(card => {
+                    if (filterValue === 'all') {
+                        card.style.display = 'block';
+                    } else {
+                        const categories = card.getAttribute('data-category').split(',');
+                        if (categories.includes(filterValue)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+        
+        // Seleção de tamanhos
+        const sizeButtons = document.querySelectorAll('.size-btn');
+        
+        sizeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove a classe active de todos os botões no mesmo container
+                const parentContainer = this.closest('.sizes');
+                if (parentContainer) {
+                    parentContainer.querySelectorAll('.size-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Adiciona a classe active ao botão clicado
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Adicionar produto ao texto do WhatsApp
+        document.querySelectorAll('.btn-whatsapp').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productName = this.closest('.fitness-card').querySelector('.fitness-title').textContent;
+                const whatsappURL = `https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre: ${encodeURIComponent(productName)}`;
+                window.open(whatsappURL, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>

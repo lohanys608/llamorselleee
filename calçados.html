@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sapatos e Sandálias - Lla Morselle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variáveis de cores */
+        :root {
+            --rosa-claro: #f8e2e7;
+            --rosa-medio: #e6b8c9;
+            --rosa-escuro: #d48aa5;
+            --rosa-neutro: #c98396;
+            --cinza-claro: #f9f9f9;
+            --cinza-escuro: #333333;
+            --branco: #ffffff;
+            --whatsapp: #25D366;
+        }
+
+        /* Reset e estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--branco);
+            color: var(--cinza-escuro);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--rosa-escuro);
+            color: var(--branco);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background-color: var(--rosa-neutro);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--branco);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--rosa-neutro);
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .nav-menu a {
+            color: var(--cinza-escuro);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--rosa-escuro);
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-icons i {
+            font-size: 20px;
+            margin-left: 15px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .header-icons i:hover {
+            color: var(--rosa-escuro);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 20px 0;
+            background-color: var(--cinza-claro);
+        }
+
+        .breadcrumb ul {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb li {
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+        .breadcrumb li:not(:last-child)::after {
+            content: ">";
+            margin-left: 10px;
+            color: var(--rosa-neutro);
+        }
+
+        .breadcrumb a {
+            color: var(--rosa-neutro);
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--rosa-escuro);
+        }
+
+        /* Product Details */
+        .product-details {
+            padding: 50px 0;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .product-gallery {
+            position: relative;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .thumbnail-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 5px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .thumbnail.active {
+            opacity: 1;
+            border: 2px solid var(--rosa-neutro);
+        }
+
+        .product-info h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--rosa-neutro);
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--rosa-escuro);
+            margin-bottom: 20px;
+        }
+
+        .product-description {
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .product-options {
+            margin-bottom: 25px;
+        }
+
+        .option-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--rosa-neutro);
+        }
+
+        .size-options, .color-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .size-option, .color-option {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .size-option:hover, .color-option:hover {
+            border-color: var(--rosa-neutro);
+        }
+
+        .size-option.active, .color-option.active {
+            background-color: var(--rosa-claro);
+            border-color: var(--rosa-neutro);
+            color: var(--rosa-neutro);
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .color-name {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            background-color: var(--cinza-claro);
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            margin: 0 5px;
+        }
+
+        .product-actions {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .wishlist-btn {
+            background: none;
+            border: 1px solid var(--rosa-neutro);
+            color: var(--rosa-neutro);
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .wishlist-btn:hover {
+            background-color: var(--rosa-claro);
+        }
+
+        /* Product Features */
+        .product-features {
+            background-color: var(--cinza-claro);
+            padding: 50px 0;
+            margin-top: 50px;
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .feature i {
+            font-size: 2.5rem;
+            color: var(--rosa-neutro);
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+            color: var(--rosa-neutro);
+        }
+
+        /* Size Guide */
+        .size-guide {
+            background-color: var(--branco);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+
+        .size-guide h3 {
+            color: var(--rosa-neutro);
+            margin-bottom: 20px;
+        }
+
+        .size-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .size-table th, .size-table td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .size-table th {
+            background-color: var(--rosa-claro);
+            color: var(--rosa-neutro);
+        }
+
+        /* Related Products */
+        .related-products {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2rem;
+            color: var(--rosa-neutro);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--rosa-medio);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--branco);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-content h3 {
+            margin-bottom: 10px;
+            color: var(--rosa-neutro);
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--rosa-escuro);
+            margin: 10px 0;
+            font-size: 1.2rem;
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--whatsapp);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            z-index: 99;
+            transition: all 0.3s ease;
+        }
+
+        .floating-whatsapp:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--cinza-escuro);
+            color: var(--branco);
+            padding: 60px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--rosa-medio);
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--rosa-medio);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--rosa-medio);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            text-align: center;
+            line-height: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--rosa-medio);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--branco);
+                width: 100%;
+                height: calc(100vh - 80px);
+                padding: 20px;
+                transition: all 0.5s ease;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 15px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .main-image {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-actions {
+                flex-direction: column;
+            }
+
+            .main-image {
+                height: 350px;
+            }
+
+            .size-table {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .floating-whatsapp {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .size-options, .color-options {
+                flex-wrap: wrap;
+            }
+
+            .product-info h1 {
+                font-size: 1.8rem;
+            }
+
+            .size-table th, .size-table td {
+                padding: 5px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Lla Morselle</a>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="roupas.html">Roupas</a></li>
+                    <li><a href="calcados.html" class="active">Calçados</a></li>
+                    <li><a href="joias.html">Joias</a></li>
+                    <li><a href="intimas.html">Peças Íntimas</a></li>
+                    <li><a href="cuidados.html">Cuidados Pessoais</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-shopping-bag"></i>
+                <i class="fas fa-user"></i>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="calcados.html">Calçados</a></li>
+                <li><a href="sapatos.html">Sapatos</a></li>
+                <li>Salto Alto Anabela</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Product Details -->
+    <section class="product-details">
+        <div class="container">
+            <div class="product-container">
+                <div class="product-gallery">
+                    <div class="main-image" id="mainImage" style="background-image: url('https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+                    <div class="thumbnail-container">
+                        <div class="thumbnail active" style="background-image: url('https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');" data-image="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"></div>
+                        <div class="thumbnail" style="background-image: url('https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=698&q=80');" data-image="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=698&q=80"></div>
+                        <div class="thumbnail" style="background-image: url('https://images.unsplash.com/photo-1529810313688-44ea1c2d81d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=701&q=80');" data-image="https://images.unsplash.com/photo-1529810313688-44ea1c2d81d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=701&q=80"></div>
+                        <div class="thumbnail" style="background-image: url('https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=698&q=80');" data-image="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=698&q=80"></div>
+                    </div>
+                </div>
+                
+                <div class="product-info">
+                    <h1>Salto Alto Anabela</h1>
+                    <div class="product-price">R$ 189,90</div>
+                    <div class="product-description">
+                        <p>Este salto alto anabela é a combinação perfeita entre elegância e conforto. Com design moderno e acabamento impecável, é ideal para ocasiões especiais ou para elevar seu visual do dia a dia.</p>
+                        <p>Características:</p>
+                        <ul>
+                            <li>• Altura do salto: 8 cm</li>
+                            <li>• Material: Couro sintético de alta qualidade</li>
+                            <li>• Palmilha acolchoada para maior conforto</li>
+                            <li>• Solado antiderrapante</li>
+                            <li>• Fechamento por fivela ajustável</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="product-options">
+                        <div class="option-title">Numeração:</div>
+                        <div class="size-options">
+                            <div class="size-option" data-size="34">34</div>
+                            <div class="size-option" data-size="35">35</div>
+                            <div class="size-option active" data-size="36">36</div>
+                            <div class="size-option" data-size="37">37</div>
+                            <div class="size-option" data-size="38">38</div>
+                            <div class="size-option" data-size="39">39</div>
+                            <div class="size-option" data-size="40">40</div>
+                        </div>
+                        
+                        <div class="option-title">Cor:</div>
+                        <div class="color-options">
+                            <div class="color-option active" style="background-color: #000000;" data-color="Preto">
+                                <span class="color-name">Preto</span>
+                            </div>
+                            <div class="color-option" style="background-color: #8B4513;" data-color="Marrom">
+                                <span class="color-name">Marrom</span>
+                            </div>
+                            <div class="color-option" style="background-color: #d48aa5;" data-color="Rosa">
+                                <span class="color-name">Rosa</span>
+                            </div>
+                            <div class="color-option" style="background-color: #C0C0C0;" data-color="Prata">
+                                <span class="color-name">Prata</span>
+                            </div>
+                        </div>
+                        
+                        <div class="option-title">Quantidade:</div>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn minus">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1" max="10">
+                            <button class="quantity-btn plus">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <a href="https://wa.me/5511999999999?text=Olá! Gostaria de comprar o Salto Alto Anabela" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn wishlist-btn">
+                            <i class="far fa-heart"></i> Adicionar à Lista de Desejos
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabela de Medidas -->
+            <div class="size-guide">
+                <h3>Guia de Numeração</h3>
+                <table class="size-table">
+                    <thead>
+                        <tr>
+                            <th>Numeração BR</th>
+                            <th>Comprimento do Pé (cm)</th>
+                            <th>Numeração EU</th>
+                            <th>Numeração US</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>34</td>
+                            <td>22.0 cm</td>
+                            <td>35</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>35</td>
+                            <td>22.5 cm</td>
+                            <td>36</td>
+                            <td>5</td>
+                        </tr>
+                        <tr>
+                            <td>36</td>
+                            <td>23.0 cm</td>
+                            <td>37</td>
+                            <td>6</td>
+                        </tr>
+                        <tr>
+                            <td>37</td>
+                            <td>23.5 cm</td>
+                            <td>38</td>
+                            <td>7</td>
+                        </tr>
+                        <tr>
+                            <td>38</td>
+                            <td>24.0 cm</td>
+                            <td>39</td>
+                            <td>8</td>
+                        </tr>
+                        <tr>
+                            <td>39</td>
+                            <td>24.5 cm</td>
+                            <td>40</td>
+                            <td>9</td>
+                        </tr>
+                        <tr>
+                            <td>40</td>
+                            <td>25.0 cm</td>
+                            <td>41</td>
+                            <td>10</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Features -->
+    <section class="product-features">
+        <div class="container">
+            <div class="features-container">
+                <div class="feature">
+                    <i class="fas fa-shoe-prints"></i>
+                    <h3>Conforto Garantido</h3>
+                    <p>Palmilha acolchoada que proporciona conforto mesmo após longos períodos de uso</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-ruler-combined"></i>
+                    <h3>Numeração Precisa</h3>
+                    <p>Segue padrões internacionais para garantir o ajuste perfeito ao seu pé</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Material Durável</h3>
+                    <p>Couro sintético de alta resistência que mantém a forma e a beleza do calçado</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-truck"></i>
+                    <h3>Entrega Rápida</h3>
+                    <p>Receba em até 3 dias úteis para a região sudeste</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title">Calçados Relacionados</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=698&q=80');"></div>
+                    <div class="product-content">
+                        <h3>Sandália Salto Fino</h3>
+                        <p>Elegância e sofisticação para noites especiais.</p>
+                        <span class="price">R$ 219,90</span>
+                        <a href="detalhe-sapato.html" class="btn">Ver Detalhes</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1529810313688-44ea1c2d81d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=701&q=80');"></div>
+                    <div class="product-content">
+                        <h3>Scarpin Clássico</h3>
+                        <p>Atemporal e versátil para qualquer ocasião.</p>
+                        <span class="price">R$ 179,90</span>
+                        <a href="detalhe-sapato.html" class="btn">Ver Detalhes</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1050&q=80');"></div>
+                    <div class="product-content">
+                        <h3>Tênis Fashion</h3>
+                        <p>Conforto e estilo para o seu dia a dia.</p>
+                        <span class="price">R$ 149,90</span>
+                        <a href="detalhe-sapato.html" class="btn">Ver Detalhes</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1560769684-55015cee73e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=675&q=80');"></div>
+                    <div class="product-content">
+                        <h3>Rasteirinha Conforto</h3>
+                        <p>Perfeita para looks casuais e descontraídos.</p>
+                        <span class="price">R$ 99,90</span>
+                        <a href="detalhe-sapato.html" class="btn">Ver Detalhes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre os calçados Lla Morselle" class="floating-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h4>Lla Morselle</h4>
+                    <p>Oferecemos os melhores calçados femininos com qualidade excepcional e estilo incomparável.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/17NTjVLAwq/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/llamorselle?igsh=MTJqZWQ3enJ0eHJiag=="><i class="fab fa-instagram"></i></a>>
+                        <a href="https://pin.it/4Aioolpb5"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Calçados</h4>
+                    <ul>
+                        <li><a href="sapatos.html">Sapatos</a></li>
+                        <li><a href="sandalias.html">Sandálias</a></li>
+                        <li><a href="tenis.html">Tênis</a></li>
+                        <li><a href="rasteirinhas.html">Rasteirinhas</a></li>
+                        <li><a href="botas.html">Botas</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Informações</h4>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="termos.html">Trocas e Devoluções</a></li>
+                        <li><a href="termos.html">Guia de Numeração</a></li>
+                        <li><a href="termos.html">Política de Privacidade</a></li>
+                        <li><a href="termos.html">Termos e Condições</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Trav. Liberato de castro , 207, PA</li>
+                        <li><i class="fas fa-phone"></i> (91) 98944-4963</li>
+                        <li><i class="fas fa-envelope"></i> lohanysilva095@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Lla Morselle - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu responsivo
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Galeria de imagens do produto
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        const mainImage = document.getElementById('mainImage');
+        
+        thumbnails.forEach(thumbnail => {
+            thumbnail.addEventListener('click', () => {
+                // Remove a classe active de todas as thumbnails
+                thumbnails.forEach(t => t.classList.remove('active'));
+                // Adiciona a classe active à thumbnail clicada
+                thumbnail.classList.add('active');
+                // Atualiza a imagem principal
+                mainImage.style.backgroundImage = `url('${thumbnail.getAttribute('data-image')}')`;
+            });
+        });
+        
+        // Seleção de tamanho
+        const sizeOptions = document.querySelectorAll('.size-option');
+        
+        sizeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                sizeOptions.forEach(o => o.classList.remove('active'));
+                option.classList.add('active');
+            });
+        });
+        
+        // Seleção de cor
+        const colorOptions = document.querySelectorAll('.color-option');
+        
+        colorOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                colorOptions.forEach(o => o.classList.remove('active'));
+                option.classList.add('active');
+            });
+        });
+        
+        // Seletor de quantidade
+        const minusBtn = document.querySelector('.quantity-btn.minus');
+        const plusBtn = document.querySelector('.quantity-btn.plus');
+        const quantityInput = document.querySelector('.quantity-input');
+        
+        minusBtn.addEventListener('click', () => {
+            let value = parseInt(quantityInput.value);
+            if (value > 1) {
+                quantityInput.value = value - 1;
+            }
+        });
+        
+        plusBtn.addEventListener('click', () => {
+            let value = parseInt(quantityInput.value);
+            if (value < 10) {
+                quantityInput.value = value + 1;
+            }
+        });
+        
+        // Botão de lista de desejos
+        const wishlistBtn = document.querySelector('.wishlist-btn');
+        const wishlistIcon = wishlistBtn.querySelector('i');
+        
+      wishlistBtn.addEventListener('click', () =>{
+        wishlistBtn.classList.toggle('active');
+            if (wishlistBtn.classList.contains('active')){
+
+            }
+      })

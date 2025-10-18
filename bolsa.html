@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolsas e Mochilas - Lla Morselle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --rosa-claro: #f8e2e7;
+            --rosa-medio: #e6b8c9;
+            --rosa-escuro: #d48aa5;
+            --rosa-neutro: #c98396;
+            --dourado: #D4AF37;
+            --bege: #F5F5DC;
+            --cinza-claro: #f9f9f9;
+            --cinza-escuro: #333333;
+            --branco: #ffffff;
+            --whatsapp: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--branco);
+            color: var(--cinza-escuro);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--branco);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--rosa-neutro);
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        .bags-hero {
+            background: linear-gradient(to right, rgba(216, 138, 165, 0.9), rgba(248, 226, 231, 0.8)), url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: var(--cinza-escuro);
+        }
+
+        .bags-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .bags-hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 80px 0;
+            background-color: var(--cinza-claro);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--rosa-neutro);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--rosa-medio);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background-color: var(--branco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 20px;
+            color: var(--branco);
+        }
+
+        .category-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .category-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 80px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(201, 131, 150, 0.8));
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-info {
+            color: var(--branco);
+        }
+
+        .gallery-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .gallery-info .price {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Featured Products */
+        .featured-products {
+            padding: 80px 0;
+            background-color: var(--cinza-claro);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--branco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--rosa-neutro);
+            color: var(--branco);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-content h3 {
+            color: var(--rosa-neutro);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .product-features {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .feature-tag {
+            background-color: var(--rosa-claro);
+            color: var(--rosa-neutro);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: var(--rosa-escuro);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--rosa-escuro);
+            color: var(--branco);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background-color: var(--rosa-neutro);
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            flex: 2;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+        .btn-details {
+            background: none;
+            border: 2px solid var(--rosa-neutro);
+            color: var(--rosa-neutro);
+            flex: 1;
+        }
+
+        .btn-details:hover {
+            background-color: var(--rosa-claro);
+        }
+
+        /* Bags Types */
+        .bags-types {
+            padding: 80px 0;
+        }
+
+        .types-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .types-content h2 {
+            color: var(--rosa-neutro);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .types-features {
+            list-style: none;
+        }
+
+        .types-features li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .types-features li:before {
+            content: "✓";
+            color: var(--rosa-neutro);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        .types-image {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Materials Section */
+        .materials-section {
+            padding: 80px 0;
+            background-color: var(--cinza-claro);
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .material-card {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--branco);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .material-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--rosa-claro);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .material-icon i {
+            font-size: 2rem;
+            color: var(--rosa-neutro);
+        }
+
+        .material-card h3 {
+            color: var(--rosa-neutro);
+            margin-bottom: 10px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--rosa-escuro), var(--rosa-neutro));
+            padding: 80px 0;
+            text-align: center;
+            color: var(--branco);
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .cta-btn {
+            padding: 15px 30px;
+            background-color: var(--branco);
+            color: var(--rosa-neutro);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--dourado);
+            color: var(--branco);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--cinza-escuro);
+            color: var(--branco);
+            padding: 60px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--rosa-medio);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            transition: color 0.3s ease;
+            color: var(--branco);
+            text-decoration: none;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--rosa-medio);
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            text-align: center;
+            line-height: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--rosa-medio);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: var(--branco);
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .bags-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .categories-grid,
+            .gallery-grid,
+            .products-grid,
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .types-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Lla Morselle</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bags-hero">
+        <div class="container">
+            <h1>Bolsas & Mochilas</h1>
+            <p>Descubra peças únicas que combinam estilo, funcionalidade e sofisticação</p>
+            <a href="#categorias" class="btn cta-btn">Explorar Coleção</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categorias" class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Nossas Categorias</h2>
+            <div class="categories-grid">
+                <a href="bolsas-tote.html" class="category-card">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');">
+                        <div class="category-overlay">
+                            <h3>Bolsas Tote</h3>
+                            <p>Espaçosas e práticas para o dia a dia</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="clutch.html" class="category-card">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');">
+                        <div class="category-overlay">
+                            <h3>Clutch</h3>
+                            <p>Elegância para eventos e festas</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="mochilas.html" class="category-card">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');">
+                        <div class="category-overlay">
+                            <h3>Mochilas</h3>
+                            <p>Estilo e conforto para suas aventuras</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="crossbody.html" class="category-card">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');">
+                        <div class="category-overlay">
+                            <h3>Crossbody</h3>
+                            <p>Praticidade e estilo nas mãos livres</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Galeria em Destaque</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background-image: url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Bolsa Tote Premium</h4>
+                            <p class="price">R$ 299,90</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background-image: url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Clutch Dourado</h4>
+                            <p class="price">R$ 159,90</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background-image: url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Mochila Casual</h4>
+                            <p class="price">R$ 229,90</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background-image: url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Bolsa Crossbody</h4>
+                            <p class="price">R$ 189,90</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background-image: url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Bolsa de Trabalho</h4>
+                            <p class="price">R$ 279,90</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background-image: url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Mochila Elegante</h4>
+                            <p class="price">R$ 249,90</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Coleção em Destaque</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');">
+                        <div class="product-badge">Mais Vendida</div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Bolsa Tote Elegance</h3>
+                        <p class="product-description">Espaçosa e sofisticada, perfeita para o dia a dia profissional</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Couro Sintético</span>
+                            <span class="feature-tag">À prova d'água</span>
+                            <span class="feature-tag">Múltiplos bolsos</span>
+                        </div>
+                        <div class="product-price">R$ 299,90</div>
+                        <div class="product-actions">
+                            <a href="https://wa.me/5511999999999?text=Olá! Gostaria de comprar a Bolsa Tote Elegance" class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </a>
+                            <a href="detalhe-bolsa.html" class="btn btn-details">Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');">
+                        <div class="product-badge">Novidade</div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Clutch Gold Night</h3>
+                        <p class="product-description">Elegância máxima para suas noites especiais</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Brilho Dourado</span>
+                            <span class="feature-tag">Compacta</span>
+                            <span class="feature-tag">Alça Removível</span>
+                        </div>
+                        <div class="product-price">R$ 159,90</div>
+                        <div class="product-actions">
+                            <a href="https://wa.me/5511999999999?text=Olá! Gostaria de comprar o Clutch Gold Night" class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </a>
+                            <a href="detalhe-bolsa.html" class="btn btn-details">Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');">
+                        <div class="product-badge">Promoção</div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Mochila Urban Style</h3>
+                        <p class="product-description">Conforto e estilo para sua rotina urbana</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Alças Acolchoadas</span>
+                            <span class="feature-tag">Laptop até 15"</span>
+                            <span class="feature-tag">Bolso Seguro</span>
+                        </div>
+                        <div class="product-price">R$ 229,90</div>
+                        <div class="product-actions">
+                            <a href="https://wa.me/5511999999999?text=Olá! Gostaria de comprar a Mochila Urban Style" class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </a>
+                            <a href="detalhe-bolsa.html" class="btn btn-details">Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');">
+                        <div class="product-badge">Exclusivo</div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Bolsa Crossbody Modern</h3>
+                        <p class="product-description">Praticidade e estilo para mãos livres</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Alça Ajustável</span>
+                            <span class="feature-tag">Múltiplos Compartimentos</span>
+                            <span class="feature-tag">Design Ergonômico</span>
+                        </div>
+                        <div class="product-price">R$ 189,90</div>
+                        <div class="product-actions">
+                            <a href="https://wa.me/5511999999999?text=Olá! Gostaria de comprar a Bolsa Crossbody Modern" class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </a>
+                            <a href="detalhe-bolsa.html" class="btn btn-details">Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bags Types -->
+    <section class="bags-types">
+        <div class="container">
+            <div class="types-container">
+                <div class="types-content">
+                    <h2>Encontre a Bolsa Perfeita</h2>
+                    <p>Cada estilo de bolsa foi pensado para atender diferentes necessidades e ocasiões. Descubra qual combina mais com seu estilo de vida!</p>
+                    
+                    <ul class="types-features">
+                        <li><strong>Bolsas Tote:</strong> Ideais para trabalho e compras, com amplo espaço interno</li>
+                        <li><strong>Clutch:</strong> Elegantes e compactas para eventos e festas</li>
+                        <li><strong>Mochilas:</strong> Conforto e praticidade para o dia a dia e viagens</li>
+                        <li><strong>Crossbody:</strong> Mãos livres com muito estilo e segurança</li>
+                        <li><strong>Materiais Premium:</strong> Couro sintético de alta durabilidade</li>
+                        <li><strong>Acabamento Impecável:</strong> Costuras reforçadas e detalhes em metal</li>
+                        <li><strong>Organização Interna:</strong> Múltiplos bolsos e compartimentos</li>
+                    </ul>
+                </div>
+                
+                <div class="types-image" style="background-image: url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Materials Section -->
+    <section class="materials-section">
+        <div class="container">
+            <h2 class="section-title">Materiais de Qualidade</h2>
+            <div class="materials-grid">
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Couro Sintético</h3>
+                    <p>Resistente, durável e de fácil limpeza, com aspecto premium</p>
+                </div>
+                
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-tint-slash"></i>
+                    </div>
+                    <h3>À Prova D'Água</h3>
+                    <p>Proteção contra chuva e respingos para maior durabilidade</p>
+                </div>
+                
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-weight-hanging"></i>
+                    </div>
+                    <h3>Leveza</h3>
+                    <p>Materiais leves que não sobrecarregam seus ombros</p>
+                </div>
+                
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3>Acabamento Premium</h3>
+                    <p>Detalhes em metal e costuras reforçadas para maior durabilidade</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Pronta para Encontrar sua Bolsa Ideal?</h2>
+            <p>Nossa equipe especializada está pronta para te ajudar na escolha perfeita</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/5511999999999?text=Olá! Gostaria de ajuda para escolher uma bolsa ou mochila" class="cta-btn">
+                    <i class="fab fa-whatsapp"></i> Falar com Consultora
+                </a>
+                <a href="catalogo-bolsas.html" class="cta-btn">Ver Catálogo Completo</a>
+                <a href="guia-cuidados.html" class="cta-btn">Guia de Cuidados</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal" id="imageModal">
+        <button class="close-modal" id="closeModal">&times;</button>
+        <div class="modal-content">
+            <img src="" alt="Bolsa Lla Morselle" class="modal-image" id="modalImage">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h4>Lla Morselle</h4>
+                    <p>Bolsas e mochilas que combinam estilo, funcionalidade e qualidade em cada detalhe.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Categorias</h4>
+                    <ul>
+                        <li><a href="bolsas-tote.html">Bolsas Tote</a></li>
+                        <li><a href="clutch.html">Clutch</a></li>
+                        <li><a href="mochilas.html">Mochilas</a></li>
+                        <li><a href="crossbody.html">Crossbody</a></li>
+                        <li><a href="bolsas-trabalho.html">Bolsas de Trabalho</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Ajuda</h4>
+                    <ul>
+                        <li><a href="guia-tamanhos.html">Guia de Tamanhos</a></li>
+                        <li><a href="cuidados-bolsas.html">Cuidados com Bolsas</a></li>
+                        <li><a href="entregas.html">Política de Entregas</a></li>
+                        <li><a href="trocas.html">Trocas e Devoluções</a></li>
+                    </ul>
+                </div>
+                
+                 <div class="footer-col">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Trav. Liberato de castro , 207, PA</li>
+                        <li><i class="fas fa-phone"></i> (91) 98944-4963</li>
+                        <li><i class="fas fa-envelope"></i> lohanysilva095@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Lla Morselle - Todos os direitos reservados | Especialistas em Bolsas e Mochilas</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Modal de imagem
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const closeModal = document.getElementById('closeModal');
+
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const imageUrl = this.querySelector('.gallery-image').style.backgroundImage.slice(5, -2);
+                modalImage.src = imageUrl;
+                modal.style.display = 'flex';
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Adicionar efeito de loading nas imagens
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('.category-image, .gallery-image, .product-image');
+            images.forEach(img => {
+                img.style.opacity = '0';
+                setTimeout(() => {
+                    img.style.transition = 'opacity 0.5s ease';
+                    img.style.opacity = '1';
+                }, 100);
+            });
+        });
+
+        // Adicionar interação com os cards de produto
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Adicionar contador de visualizações
+        document.querySelectorAll('.gallery-item').forEach((item, index) => {
+            item.addEventListener('click', function() {
+                const productName = this.querySelector('h4').textContent;
+                console.log(`Produto visualizado: ${productName}`);
+            });
+        });
+    </script>
+</body>
+</html>

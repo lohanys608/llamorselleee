@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width-width, initial-scale=1.0">
+    <title>Biquínis e Saídas de Praia - Lla Morselle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --rosa-claro: #f8e2e7;
+            --rosa-medio: #e6b8c9;
+            --rosa-escuro: #d48aa5;
+            --rosa-neutro: #c98396;
+            --azul-piscina: #87CEEB;
+            --turquesa: #40E0D0;
+            --dourado: #D4AF37;
+            --cinza-claro: #f9f9f9;
+            --cinza-escuro: #333333;
+            --branco: #ffffff;
+            --whatsapp: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--branco);
+            color: var(--cinza-escuro);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--branco);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--rosa-neutro);
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        .beachwear-hero {
+            background: linear-gradient(to right, rgba(135, 206, 235, 0.8), rgba(248, 226, 231, 0.7)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: var(--cinza-escuro);
+        }
+
+        .beachwear-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .beachwear-hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 80px 0;
+            background-color: var(--cinza-claro);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--rosa-neutro);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--rosa-medio);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background-color: var(--branco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 20px;
+            color: var(--branco);
+        }
+
+        .category-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .category-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Bikini Sets */
+        .bikini-sets {
+            padding: 80px 0;
+        }
+
+        .sets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .set-card {
+            background-color: var(--branco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .set-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .set-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            height: 200px;
+        }
+
+        .set-image {
+            background-size: cover;
+            background-position: center;
+        }
+
+        .set-content {
+            padding: 20px;
+        }
+
+        .set-content h3 {
+            color: var(--rosa-neutro);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .set-description {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .set-price {
+            font-weight: bold;
+            color: var(--rosa-escuro);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .set-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--rosa-escuro);
+            color: var(--branco);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background-color: var(--rosa-neutro);
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            flex: 2;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+        .btn-details {
+            background: none;
+            border: 2px solid var(--rosa-neutro);
+            color: var(--rosa-neutro);
+            flex: 1;
+        }
+
+        .btn-details:hover {
+            background-color: var(--rosa-claro);
+        }
+
+        /* Cover-ups Section */
+        .coverups-section {
+            padding: 80px 0;
+            background-color: var(--cinza-claro);
+        }
+
+        .coverups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .coverup-card {
+            background-color: var(--branco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .coverup-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .coverup-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .coverup-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--azul-piscina);
+            color: var(--branco);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .coverup-content {
+            padding: 20px;
+        }
+
+        .coverup-content h3 {
+            color: var(--rosa-neutro);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .coverup-description {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .coverup-price {
+            font-weight: bold;
+            color: var(--rosa-escuro);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        /* Size Guide */
+        .size-guide {
+            padding: 80px 0;
+        }
+
+        .guide-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .guide-content h2 {
+            color: var(--rosa-neutro);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .guide-features {
+            list-style: none;
+        }
+
+        .guide-features li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .guide-features li:before {
+            content: "✓";
+            color: var(--rosa-neutro);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        .guide-image {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .size-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .size-table th, .size-table td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .size-table th {
+            background-color: var(--rosa-claro);
+            color: var(--rosa-neutro);
+        }
+
+        /* Beach Essentials */
+        .beach-essentials {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--azul-piscina), var(--turquesa));
+            color: var(--branco);
+        }
+
+        .essentials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .essential-card {
+            text-align: center;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .essential-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .essential-icon i {
+            font-size: 2rem;
+            color: var(--branco);
+        }
+
+        .essential-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--rosa-escuro), var(--rosa-neutro));
+            padding: 80px 0;
+            text-align: center;
+            color: var(--branco);
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .cta-btn {
+            padding: 15px 30px;
+            background-color: var(--branco);
+            color: var(--rosa-neutro);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--dourado);
+            color: var(--branco);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--cinza-escuro);
+            color: var(--branco);
+            padding: 60px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--rosa-medio);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            transition: color 0.3s ease;
+            color: var(--branco);
+            text-decoration: none;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--rosa-medio);
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            text-align: center;
+            line-height: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--rosa-medio);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .beachwear-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .categories-grid,
+            .sets-grid,
+            .coverups-grid,
+            .essentials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .guide-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Lla Morselle</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="beachwear-hero">
+        <div class="container">
+            <h1>Verão com Estilo</h1>
+            <p>Descubra nossa coleção exclusiva de biquínis e saídas de praia para brilhar no verão</p>
+            <a href="#categorias" class="btn cta-btn">Ver Coleção</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categorias" class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Nossas Categorias</h2>
+            <div class="categories-grid">
+                <a href="biquinis.html" class="category-card">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1581338834647-b0fb40704e21?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');">
+                        <div class="category-overlay">
+                            <h3>Biquínis</h3>
+                            <p>Modelos exclusivos para todos os estilos</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="maios.html" class="category-card">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');">
+                        <div class="category-overlay">
+                            <h3>Maiôs</h3>
+                            <p>Elegância e conforto em peças únicas</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="saidas-praia.html" class="category-card">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');">
+                        <div class="category-overlay">
+                            <h3>Saídas de Praia</h3>
+                            <p>Leveza e estilo para completar seu look</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="coverups.html" class="category-card">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1434389677669-e08b4cac3105?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');">
+                        <div class="category-overlay">
+                            <h3>Cover-ups</h3>
+                            <p>Transparência e sofisticação</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bikini Sets -->
+    <section class="bikini-sets">
+        <div class="container">
+            <h2 class="section-title">Conjuntos em Destaque</h2>
+            <div class="sets-grid">
+                <div class="set-card">
+                    <div class="set-images">
+                        <div class="set-image" style="background-image: url('https://images.unsplash.com/photo-1581338834647-b0fb40704e21?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+                        <div class="set-image" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+                    </div>
+                    <div class="set-content">
+                        <h3>Biquíni Floral Tropical</h3>
+                        <p class="set-description">Conjunto com estampa floral e detalhes em renda</p>
+                        <div class="set-price">R$ 149,90</div>
+                        <div class="set-actions">
+                            <a href="https://wa.me/5511999999999?text=Olá! Gostaria de comprar o Biquíni Floral Tropical" class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </a>
+                            <a href="detalhe-biquini.html" class="btn btn-details">Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="set-card">
+                    <div class="set-images">
+                        <div class="set-image" style="background-image: url('https://images.unsplash.com/photo-1581338834647-b0fb40704e21?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+                        <div class="set-image" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+                    </div>
+                    <div class="set-content">
+                        <h3>Biquíni Onça Premium</h3>
+                        <p class="set-description">Estampa animal print com acabamento em metal</p>
+                        <div class="set-price">R$ 169,90</div>
+                        <div class="set-actions">
+                            <a href="https://wa.me/5511999999999?text=Olá! Gostaria de comprar o Biquíni Onça Premium" class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </a>
+                            <a href="detalhe-biquini.html" class="btn btn-details">Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="set-card">
+                    <div class="set-images">
+                        <div class="set-image" style="background-image: url('https://images.unsplash.com/photo-1581338834647-b0fb40704e21?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+                        <div class="set-image" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+                    </div>
+                    <div class="set-content">
+                        <h3>Biquíni Cropped Tie-Dye</h3>
+                        <p class="set-description">Modelo cropped com amarrações e estampa tie-dye</p>
+                        <div class="set-price">R$ 139,90</div>
+                        <div class="set-actions">
+                            <a href="https://wa.me/5511999999999?text=Olá! Gostaria de comprar o Biquíni Cropped Tie-Dye" class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </a>
+                            <a href="detalhe-biquini.html" class="btn btn-details">Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cover-ups Section -->
+    <section class="coverups-section">
+        <div class="container">
+            <h2 class="section-title">Saídas de Praia</h2>
+            <div class="coverups-grid">
+                <div class="coverup-card">
+                    <div class="coverup-image" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');">
+                        <div class="coverup-badge">Novidade</div>
+                    </div>
+                    <div class="coverup-content">
+                        <h3>Quimono Floral</h3>
+                        <p class="coverup-description">Quimono leve em viscose com estampa floral tropical</p>
+                        <div class="coverup-price">R$ 129,90</div>
+                        <div class="set-actions">
+                            <a href="https://wa.me/5511999999999?text=Olá! Gostaria de comprar o Quimono Floral" class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </a>
+                            <a href="detalhe-saida.html" class="btn btn-details">Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="coverup-card">
+                    <div class="coverup-image" style="background-image: url('https://images.unsplash.com/photo-1434389677669-e08b4cac3105?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');">
+                        <div class="coverup-badge">Mais Vendido</div>
+                    </div>
+                    <div class="coverup-content">
+                        <h3>Canga Premium</h3>
+                        <p class="coverup-description">Canga oversized com estampa exclusiva e franjas</p>
+                        <div class="coverup-price">R$ 89,90</div>
+                        <div class="set-actions">
+                            <a href="https://wa.me/5511999999999?text=Olá! Gostaria de comprar a Canga Premium" class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </a>
+                            <a href="detalhe-saida.html" class="btn btn-details">Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="coverup-card">
+                    <div class="coverup-image" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');">
+                        <div class="coverup-badge">Exclusivo</div>
+                    </div>
+                    <div class="coverup-content">
+                        <h3>Vestido Cover-up</h3>
+                        <p class="coverup-description">Vestido transpassado em malha leve e fluida</p>
+                        <div class="coverup-price">R$ 159,90</div>
+                        <div class="set-actions">
+                            <a href="https://wa.me/5511999999999?text=Olá! Gostaria de comprar o Vestido Cover-up" class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </a>
+                            <a href="detalhe-saida.html" class="btn btn-details">Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Size Guide -->
+    <section class="size-guide">
+        <div class="container">
+            <div class="guide-container">
+                <div class="guide-content">
+                    <h2>Guia de Tamanhos</h2>
+                    <p>Encontre o tamanho perfeito para aproveitar o verão com conforto e estilo</p>
+                    
+                    <table class="size-table">
+                        <thead>
+                            <tr>
+                                <th>Tamanho</th>
+                                <th>Busto (cm)</th>
+                                <th>Quadril (cm)</th>
+                                <th>Calcinha</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>P</td>
+                                <td>80-85</td>
+                                <td>88-93</td>
+                                <td>36-38</td>
+                            </tr>
+                            <tr>
+                                <td>M</td>
+                                <td>85-90</td>
+                                <td>93-98</td>
+                                <td>38-40</td>
+                            </tr>
+                            <tr>
+                                <td>G</td>
+                                <td>90-95</td>
+                                <td>98-103</td>
+                                <td>40-42</td>
+                            </tr>
+                            <tr>
+                                <td>GG</td>
+                                <td>95-100</td>
+                                <td>103-108</td>
+                                <td>42-44</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <ul class="guide-features">
+                        <li><strong>Tecido com proteção UV:</strong> Proteção 50+ contra raios solares</li>
+                        <li><strong>Secagem rápida:</strong> Tecnologia dry-fit para maior conforto</li>
+                        <li><strong>Resistente ao cloro:</strong> Mantém a cor e forma mesmo na piscina</li>
+                        <li><strong>Costuras reforçadas:</strong> Durabilidade garantida</li>
+                    </ul>
+                </div>
+                
+                <div class="guide-image" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beach Essentials -->
+    <section class="beach-essentials">
+        <div class="container">
+            <h2 class="section-title">Essenciais de Praia</h2>
+            <div class="essentials-grid">
+                <div class="essential-card">
+                    <div class="essential-icon">
+                        <i class="fas fa-umbrella-beach"></i>
+                    </div>
+                    <h3>Proteção Solar</h3>
+                    <p>Tecidos com proteção UV integrada para maior segurança</p>
+                </div>
+                
+                <div class="essential-card">
+                    <div class="essential-icon">
+                        <i class="fas fa-swimmer"></i>
+                    </div>
+                    <h3>Conforto na Água</h3>
+                    <p>Materiais que secam rapidamente e não perdem a forma</p>
+                </div>
+                
+                <div class="essential-card">
+                    <div class="essential-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Estilo Versátil</h3>
+                    <p>Peças que funcionam da praia ao beach club</p>
+                </div>
+                
+                <div class="essential-card">
+                    <div class="essential-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Qualidade Premium</h3>
+                    <p>Acabamento impecável e durabilidade garantida</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Pronta para Brilhar no Verão?</h2>
+            <p>Nossa equipe está pronta para te ajudar a montar o look perfeito para a praia</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/5511999999999?text=Olá! Gostaria de ajuda para escolher biquínis e saídas de praia" class="cta-btn">
+                    <i class="fab fa-whatsapp"></i> Falar com Consultora
+                </a>
+                <a href="catalogo-praia.html" class="cta-btn">Ver Catálogo Completo</a>
+                <a href="guia-tamanhos.html" class="cta-btn">Guia de Tamanhos</a>
+            </div>
+        </div>
+    </section>
+
+  <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h4>Lla Morselle</h4>
+                    <p>Oferecemos as melhores roupas e acessórios femininos com qualidade excepcional e estilo incomparável.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/17NTjVLAwq/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/llamorselle?igsh=MTJqZWQ3enJ0eHJiag=="><i class="fab fa-instagram"></i></a>
+                        <a href="https://pin.it/4Aioolpb5"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Comprar</h4>
+                    <ul>
+                        <li><a href="roupas.html">Roupas</a></li>
+                        <li><a href="calçados.html">Calçados</a></li>
+                        <li><a href="joias.html">Joias</a></li>
+                        <li><a href="peçasintimas.html">Peças Íntimas</a></li>
+                        <li><a href="cuidadospessoais.html">Cuidados Pessoais</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Informações</h4>
+                    <ul>
+                        <li><a href="termos.html">Sobre Nós</a></li>
+                        <li><a href="termos.html">Trocas e Devoluções</a></li>
+                        <li><a href="termos.html">Entregas</a></li>
+                        <li><a href="termos.html">Política de Privacidade</a></li>
+                        <li><a href="termos.html">Termos e Condições</a></li>
+                    </ul>
+                </div>
+               
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Trav. Liberato de castro , 207, PA</li>
+                        <li><i class="fas fa-phone"></i> (91) 98944-4963</li>
+                        <li><i class="fas fa-envelope"></i> lohanysilva095@gmail.com </li>
+                        <li><i class="fas fa-clock"></i> Seg-Sex: 9h-18h | Sáb: 9h-19h</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Lla Morselle - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu responsivo
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Adicionar produto ao texto do WhatsApp
+        document.querySelectorAll('.btn-whatsapp').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productName = this.parentElement.querySelector('h3').textContent;
+                const whatsappURL = `https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre: ${encodeURIComponent(productName)}`;
+                window.open(whatsappURL, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>

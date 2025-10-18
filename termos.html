@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informações - Lla Morselle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --rosa-claro: #f8e2e7;
+            --rosa-medio: #e6b8c9;
+            --rosa-escuro: #d48aa5;
+            --rosa-neutro: #c98396;
+            --cinza-claro: #f9f9f9;
+            --cinza-escuro: #333333;
+            --branco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--branco);
+            color: var(--cinza-escuro);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--branco);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--rosa-neutro);
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        .info-hero {
+            background: linear-gradient(to right, rgba(216, 138, 165, 0.9), rgba(248, 226, 231, 0.8));
+            padding: 60px 0;
+            text-align: center;
+            color: var(--cinza-escuro);
+        }
+
+        .info-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .info-hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        .info-nav {
+            background-color: var(--rosa-claro);
+            padding: 20px 0;
+            position: sticky;
+            top: 80px;
+            z-index: 99;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            background-color: var(--branco);
+            color: var(--rosa-neutro);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--rosa-neutro);
+            color: var(--branco);
+            border-color: var(--rosa-neutro);
+        }
+
+        /* Content Sections */
+        .info-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: var(--rosa-neutro);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--rosa-medio);
+        }
+
+        .content-card {
+            background-color: var(--branco);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .content-card h3 {
+            color: var(--rosa-neutro);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .content-card p {
+            margin-bottom: 15px;
+        }
+
+        .content-card ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .content-card li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .content-card li:before {
+            content: "•";
+            color: var(--rosa-neutro);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Table Styles */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .info-table th, .info-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .info-table th {
+            background-color: var(--rosa-claro);
+            color: var(--rosa-neutro);
+            font-weight: 600;
+        }
+
+        .info-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--rosa-neutro);
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            display: none;
+            padding-top: 10px;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            background-color: var(--cinza-claro);
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .contact-info h3 {
+            color: var(--rosa-neutro);
+            margin-bottom: 20px;
+        }
+
+        .contact-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-item i {
+            color: var(--rosa-neutro);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--cinza-escuro);
+            color: var(--branco);
+            padding: 60px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--rosa-medio);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            transition: color 0.3s ease;
+            color: var(--branco);
+            text-decoration: none;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--rosa-medio);
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 15px;
+            text-align: center;
+            line-height: 45px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--rosa-medio);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .info-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-link {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .info-table {
+                font-size: 14px;
+            }
+            
+            .info-table th, .info-table td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Lla Morselle</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="info-hero">
+        <div class="container">
+            <h1>Informações Importantes</h1>
+            <p>Conheça nossas políticas, termos e condições para uma melhor experiência de compra</p>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <section class="info-nav">
+        <div class="container nav-container">
+            <a href="#sobre" class="nav-link active">Sobre Nós</a>
+            <a href="#trocas" class="nav-link">Trocas e Devoluções</a>
+            <a href="#entregas" class="nav-link">Entregas</a>
+            <a href="#privacidade" class="nav-link">Política de Privacidade</a>
+            <a href="#termos" class="nav-link">Termos e Condições</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Sobre Nós -->
+        <section id="sobre" class="info-section">
+            <h2 class="section-title">Sobre a Lla Morselle</h2>
+            
+            <div class="content-card">
+                <h3>Nossa História</h3>
+                <p>A Lla Morselle nasceu da paixão pela moda feminina e do desejo de oferecer às mulheres peças que combinam elegância, conforto e qualidade. Desde nossa fundação, nos dedicamos a criar coleções que valorizam a beleza única de cada mulher.</p>
+                
+                <h3>Nossa Missão</h3>
+                <p>Oferecer produtos de moda feminina de alta qualidade, com designs exclusivos que empoderam e valorizam a mulher contemporânea, proporcionando uma experiência de compra excepcional.</p>
+                
+                <h3>Nossos Valores</h3>
+                <ul>
+                    <li>Qualidade em primeiro lugar</li>
+                    <li>Atendimento personalizado</li>
+                    <li>Sustentabilidade e responsabilidade social</li>
+                    <li>Inovação constante</li>
+                    <li>Transparência nas relações</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Trocas e Devoluções -->
+        <section id="trocas" class="info-section">
+            <h2 class="section-title">Trocas e Devoluções</h2>
+            
+            <div class="content-card">
+                <h3>Política de Trocas</h3>
+                <p>Você tem até 30 dias corridos após o recebimento do produto para solicitar a troca. A primeira troca é gratuita.</p>
+                
+                <h3>Condições para Troca</h3>
+                <ul>
+                    <li>Produto deve estar em perfeito estado</li>
+                    <li>Etiquetas originais devem estar intactas</li>
+                    <li>Produto não pode ter sido usado ou lavado</li>
+                    <li>Embalagem original deve estar conservada</li>
+                    <li>Nota fiscal deve ser apresentada</li>
+                </ul>
+                
+                <h3>Processo de Troca</h3>
+                <ol>
+                    <li>Entre em contato conosco via WhatsApp ou e-mail</li>
+                    <li>Informe o motivo da troca e o novo tamanho/cor desejado</li>
+                    <li>Nossa equipe enviará as instruções para envio</li>
+                    <li>Após recebermos o produto, enviaremos o novo em até 5 dias úteis</li>
+                </ol>
+                
+                <h3>Devoluções e Reembolsos</h3>
+                <p>Em caso de arrependimento, você pode solicitar a devolução em até 7 dias após o recebimento. O valor será reembolsado na mesma forma de pagamento em até 10 dias úteis.</p>
+            </div>
+        </section>
+
+        <!-- Entregas -->
+        <section id="entregas" class="info-section">
+            <h2 class="section-title">Política de Entregas</h2>
+            
+            <div class="content-card">
+                <h3>Prazos de Entrega</h3>
+                <table class="info-table">
+                    <thead>
+                        <tr>
+                            <th>Região</th>
+                            <th>Prazo (dias úteis)</th>
+                            <th>Transportadora</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Capital e Grande SP</td>
+                            <td>2-3 dias</td>
+                            <td>Própria</td>
+                        </tr>
+                        <tr>
+                            <td>Interior de SP</td>
+                            <td>3-5 dias</td>
+                            <td>Correios/Transportadora</td>
+                        </tr>
+                        <tr>
+                            <td>Sudeste</td>
+                            <td>4-7 dias</td>
+                            <td>Correios</td>
+                        </tr>
+                        <tr>
+                            <td>Demais regiões</td>
+                            <td>7-10 dias</td>
+                            <td>Correios</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Frete Grátis</h3>
+                <p>Oferecemos frete grátis para compras acima de R$ 199,00 em todo o Brasil.</p>
+                
+                <h3>Acompanhamento de Pedido</h3>
+                <p>Todos os pedidos são acompanhados por código de rastreio enviado por e-mail e WhatsApp após a postagem.</p>
+                
+                <h3>Entregas Especiais</h3>
+                <ul>
+                    <li>Entregas aos sábados mediante taxa adicional</li>
+                    <li>Horário comercial: 8h às 18h</li>
+                    <li>É necessário alguém maior de 18 anos para receber</li>
+                    <li>Em caso de ausência, serão feitas 2 tentativas de entrega</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Política de Privacidade -->
+        <section id="privacidade" class="info-section">
+            <h2 class="section-title">Política de Privacidade</h2>
+            
+            <div class="content-card">
+                <h3>Coleta de Informações</h3>
+                <p>Coletamos informações pessoais quando você:</p>
+                <ul>
+                    <li>Realiza cadastro em nosso site</li>
+                    <li>Efetua uma compra</li>
+                    <li>Assina nossa newsletter</li>
+                    <li>Entra em contato conosco</li>
+                </ul>
+                
+                <h3>Uso das Informações</h3>
+                <p>Utilizamos suas informações para:</p>
+                <ul>
+                    <li>Processar pedidos e entregas</li>
+                    <li>Enviar comunicações de marketing (com seu consentimento)</li>
+                    <li>Melhorar nossos produtos e serviços</li>
+                    <li>Prevenir fraudes e garantir segurança</li>
+                </ul>
+                
+                <h3>Compartilhamento de Dados</h3>
+                <p>Não vendemos ou alugamos suas informações pessoais. Compartilhamos dados apenas com:</p>
+                <ul>
+                    <li>Parceiros de entrega (apenas informações necessárias para entrega)</li>
+                    <li>Processadores de pagamento</li>
+                    <li>Quando exigido por lei</li>
+                </ul>
+                
+                <h3>Seus Direitos</h3>
+                <p>Você tem direito a:</p>
+                <ul>
+                    <li>Acessar seus dados pessoais</li>
+                    <li>Corrigir informações incorretas</li>
+                    <li>Solicitar a exclusão de seus dados</li>
+                    <li>Revogar consentimentos a qualquer momento</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Termos e Condições -->
+        <section id="termos" class="info-section">
+            <h2 class="section-title">Termos e Condições</h2>
+            
+            <div class="content-card">
+                <h3>Condições Gerais</h3>
+                <p>Ao utilizar nosso site e fazer compras, você concorda com estes termos:</p>
+                
+                <h3>Cadastro</h3>
+                <ul>
+                    <li>É necessário ter 18 anos ou mais para comprar</li>
+                    <li>Informações cadastrais devem ser verdadeiras</li>
+                    <li>Cada CPF pode ter apenas um cadastro</li>
+                    <li>Você é responsável pela confidencialidade de sua senha</li>
+                </ul>
+                
+                <h3>Compras e Pagamentos</h3>
+                <ul>
+                    <li>Preços podem ser alterados sem aviso prévio</li>
+                    <li>Produtos sujeitos a disponibilidade de estoque</li>
+                    <li>Pagamentos processados por meio seguro</li>
+                    <li>Pedidos são processados em até 2 dias úteis</li>
+                </ul>
+                
+                <h3>Propriedade Intelectual</h3>
+                <p>Todos os conteúdos do site (imagens, textos, logotipos) são propriedade da Lla Morselle e protegidos por leis de direitos autorais.</p>
+                
+                <h3>Alterações nos Termos</h3>
+                <p>Reservamo-nos o direito de modificar estes termos a qualquer momento. Alterações serão comunicadas aos usuários cadastrados.</p>
+            </div>
+            
+            <!-- FAQ -->
+            <div class="content-card">
+                <h3>Perguntas Frequentes</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Como faço para rastrear meu pedido?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>O código de rastreio é enviado por e-mail e WhatsApp assim que o pedido é postado. Você também pode acessar "Meus Pedidos" em sua conta.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Posso alterar o endereço de entrega após a compra?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim, desde que o pedido ainda não tenha sido enviado. Entre em contato conosco imediatamente para solicitar a alteração.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Os produtos têm garantia?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim, todos os produtos têm garantia contra defeitos de fabricação. Em caso de problemas, entre em contato conosco.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h3>Precisa de Ajuda?</h3>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Telefone</strong>
+                            <p>(11) 9999-9999</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>E-mail</strong>
+                            <p>sac@llamorselle.com.br</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Horário de Atendimento</strong>
+                            <p>Segunda a Sexta: 9h às 18h<br>Sábado: 9h às 13h</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h4>Lla Morselle</h4>
+                    <p>Sua loja de moda feminina com as melhores peças para valorizar sua beleza única.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Informações</h4>
+                    <ul>
+                        <li><a href="#sobre">Sobre Nós</a></li>
+                        <li><a href="#trocas">Trocas e Devoluções</a></li>
+                        <li><a href="#entregas">Entregas</a></li>
+                        <li><a href="#privacidade">Política de Privacidade</a></li>
+                        <li><a href="#termos">Termos e Condições</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Atendimento</h4>
+                    <ul>
+                        <li><a href="contato.html">Fale Conosco</a></li>
+                        <li><a href="termos.html">Dúvidas Frequentes</a></li>
+                        <li><a href="termos.html">Guia de Tamanhos</a></li>
+                        <li><a href="contato.html">Como Comprar</a></li>
+                    </ul>
+                </div>
+                 
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Trav. Liberato de castro , 207, PA</li>
+                        <li><i class="fas fa-phone"></i> (91) 98944-4963</li>
+                        <li><i class="fas fa-envelope"></i> lohanysilva095@gmail.com </li>
+                        <li><i class="fas fa-clock"></i> Seg-Sex: 9h-18h | Sáb: 9h-19h</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Lla Morselle - Todos os direitos reservados | CNPJ: 12.345.678/0001-90</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Scroll to section
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                const offsetTop = targetSection.offsetTop - 100;
+                
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                answer.classList.toggle('active');
+                
+                const icon = question.querySelector('i');
+                if (answer.classList.contains('active')) {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                } else {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                }
+            });
+        });
+
+        // Update active nav link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.info-section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

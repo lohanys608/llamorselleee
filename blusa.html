@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blusas Femininas | Lla Morselle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variáveis de cores */
+        :root {
+            --rosa-claro: #f8e2e7;
+            --rosa-medio: #e6b8c9;
+            --rosa-escuro: #d48aa5;
+            --rosa-neutro: #c98396;
+            --cinza-claro: #f9f9f9;
+            --cinza-escuro: #333333;
+            --branco: #ffffff;
+            --whatsapp: #25D366;
+            --dourado: #D4AF37;
+            --vinho: #722F37;
+            --azul-petroleo: #2C5530;
+            --lilas: #8B6B9E;
+        }
+
+        /* Reset e estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--branco);
+            color: var(--cinza-escuro);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--rosa-escuro);
+            color: var(--branco);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background-color: var(--rosa-neutro);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+        .btn-destaque {
+            background-color: var(--dourado);
+        }
+
+        .btn-destaque:hover {
+            background-color: #b8941f;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--branco);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--rosa-neutro);
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .nav-menu a {
+            color: var(--cinza-escuro);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--rosa-escuro);
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-icons i {
+            font-size: 20px;
+            margin-left: 15px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .header-icons i:hover {
+            color: var(--rosa-escuro);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section Blusas */
+        .blouses-hero {
+            background: linear-gradient(to right, rgba(200, 150, 170, 0.8), rgba(248, 226, 231, 0.9)), url('https://images.unsplash.com/photo-1586796449230-0d23b1292a9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            color: var(--cinza-escuro);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .blouses-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .blouses-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--cinza-escuro);
+        }
+
+        .blouses-hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+
+        /* Filtros */
+        .filters {
+            background-color: var(--cinza-claro);
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background-color: var(--branco);
+            border: 2px solid var(--rosa-escuro);
+            color: var(--cinza-escuro);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--rosa-escuro);
+            color: var(--branco);
+        }
+
+        /* Grid de Blusas */
+        .blouses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .blouse-card {
+            background-color: var(--branco);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .blouse-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .blouse-img {
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .blouse-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--rosa-escuro);
+            color: var(--branco);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .blouse-content {
+            padding: 25px;
+        }
+
+        .blouse-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--vinho);
+            font-weight: 600;
+        }
+
+        .blouse-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .blouse-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .blouse-style, .blouse-fabric {
+            background-color: var(--cinza-claro);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .blouse-style {
+            color: var(--vinho);
+            border: 1px solid var(--vinho);
+        }
+
+        .blouse-fabric {
+            color: var(--azul-petroleo);
+            border: 1px solid var(--azul-petroleo);
+        }
+
+        .color-options {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .color-option {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .color-option:hover, .color-option.active {
+            border-color: var(--cinza-escuro);
+            transform: scale(1.2);
+        }
+
+        .blouse-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .blouse-features li {
+            padding: 0.3rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .blouse-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--rosa-escuro);
+            font-weight: bold;
+        }
+
+        .blouse-price {
+            font-weight: bold;
+            color: var(--vinho);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .blouse-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Tamanhos */
+        .sizes {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            justify-content: center;
+        }
+
+        .size-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--rosa-escuro);
+            background-color: var(--branco);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .size-btn:hover, .size-btn.active {
+            background-color: var(--rosa-escuro);
+            color: var(--branco);
+        }
+
+        /* Seção de Estilos */
+        .styles-section {
+            background: linear-gradient(135deg, var(--cinza-claro) 0%, var(--branco) 100%);
+            padding: 80px 0;
+            margin: 60px 0;
+        }
+
+        .styles-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .styles-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--vinho);
+        }
+
+        .styles-description {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .styles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .style-card {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: var(--branco);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .style-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .style-icon {
+            font-size: 2.5rem;
+            color: var(--rosa-escuro);
+            margin-bottom: 20px;
+        }
+
+        .style-name {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--vinho);
+        }
+
+        .style-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Seção de CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--lilas) 0%, var(--rosa-medio) 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: var(--branco);
+            margin: 60px 0;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-description {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--whatsapp);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            z-index: 99;
+            transition: all 0.3s ease;
+        }
+
+        .floating-whatsapp:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--cinza-escuro);
+            color: var(--branco);
+            padding: 60px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--rosa-medio);
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--rosa-medio);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--rosa-medio);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            text-align: center;
+            line-height: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--rosa-medio);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--branco);
+                width: 100%;
+                height: calc(100vh - 80px);
+                padding: 20px;
+                transition: all 0.5s ease;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 15px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .blouses-hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .blouses-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .styles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blouses-hero {
+                height: 50vh;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .blouses-hero h1 {
+                font-size: 2rem;
+            }
+
+            .blouses-hero p {
+                font-size: 1rem;
+            }
+            
+            .floating-whatsapp {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .cta-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Lla Morselle</a>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="blusas.html" class="active">Blusas</a></li>
+                    <li><a href="vestidos.html">Vestidos</a></li>
+                    <li><a href="elegante.html">Elegante</a></li>
+                    <li><a href="academia.html">Academia</a></li>
+                    <li><a href="calçados.html">Calçados</a></li>
+                    <li><a href="joias.html">Joias</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-shopping-bag"></i>
+                <i class="fas fa-user"></i>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Blusas -->
+    <section class="blouses-hero">
+        <div class="container blouses-hero-content">
+            <h1>Coleção de Blusas</h1>
+            <p>Descubra a peça perfeita para compor seus looks. Conforto, estilo e sofisticação em uma única coleção.</p>
+            <a href="#produtos" class="btn btn-destaque">Explorar Coleção</a>
+        </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="filters">
+        <div class="container filter-container">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="casual">Casual</button>
+            <button class="filter-btn" data-filter="social">Social</button>
+            <button class="filter-btn" data-filter="manga-longa">Manga Longa</button>
+            <button class="filter-btn" data-filter="regata">Regata</button>
+            <button class="filter-btn" data-filter="cropped">Cropped</button>
+            <button class="filter-btn" data-filter="estamapada">Estampada</button>
+        </div>
+    </section>
+
+    <!-- Grid de Blusas -->
+    <section class="container" id="produtos">
+        <div class="blouses-grid">
+            <!-- Blusa 1 -->
+            <div class="blouse-card" data-category="casual,regata">
+                <div class="blouse-img" style="background-image: url('https://images.unsplash.com/photo-1586796449230-0d23b1292a9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="blouse-tag">Mais Vendida</span>
+                </div>
+                <div class="blouse-content">
+                    <h3 class="blouse-title">Blusa Regata Básica</h3>
+                    <p class="blouse-description">Perfeita para looks casuais e descontraídos, esta blusa regata combina conforto e estilo.</p>
+                    <div class="blouse-details">
+                        <span class="blouse-style">Regata</span>
+                        <span class="blouse-fabric">Algodão</span>
+                    </div>
+                    <div class="color-options">
+                        <div class="color-option active" style="background-color: #f8e2e7;" title="Rosa Claro"></div>
+                        <div class="color-option" style="background-color: #2C5530;" title="Verde Escuro"></div>
+                        <div class="color-option" style="background-color: #722F37;" title="Vinho"></div>
+                        <div class="color-option" style="background-color: #1e3a5f;" title="Azul Marinho"></div>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">P</button>
+                        <button class="size-btn active">M</button>
+                        <button class="size-btn">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="blouse-features">
+                        <li>Modelo regata básico</li>
+                        <li>Tecido 100% algodão</li>
+                        <li>Acabamento perfeito</li>
+                        <li>Versátil e confortável</li>
+                    </ul>
+                    <div class="blouse-price">R$ 59,90</div>
+                    <div class="blouse-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre a Blusa Regata Básica" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Blusa 2 -->
+            <div class="blouse-card" data-category="social,manga-longa">
+                <div class="blouse-img" style="background-image: url('https://images.unsplash.com/photo-1582418702059-97ebafb35d09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="blouse-tag">Elegante</span>
+                </div>
+                <div class="blouse-content">
+                    <h3 class="blouse-title">Blusa Social Manga Longa</h3>
+                    <p class="blouse-description">Sofisticada e elegante, perfeita para o ambiente corporativo ou ocasiões especiais.</p>
+                    <div class="blouse-details">
+                        <span class="blouse-style">Social</span>
+                        <span class="blouse-fabric">Cetim</span>
+                    </div>
+                    <div class="color-options">
+                        <div class="color-option active" style="background-color: #ffffff;" title="Branco"></div>
+                        <div class="color-option" style="background-color: #000000;" title="Preto"></div>
+                        <div class="color-option" style="background-color: #722F37;" title="Vinho"></div>
+                        <div class="color-option" style="background-color: #8B6B9E;" title="Lilás"></div>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">P</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn active">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="blouse-features">
+                        <li>Manga longa com botões</li>
+                        <li>Gola social elegante</li>
+                        <li>Caimento impecável</li>
+                        <li>Tecido de alta qualidade</li>
+                    </ul>
+                    <div class="blouse-price">R$ 129,90</div>
+                    <div class="blouse-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre a Blusa Social Manga Longa" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Blusa 3 -->
+            <div class="blouse-card" data-category="casual,cropped">
+                <div class="blouse-img" style="background-image: url('https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="blouse-tag">Moderna</span>
+                </div>
+                <div class="blouse-content">
+                    <h3 class="blouse-title">Blusa Cropped com Amarração</h3>
+                    <p class="blouse-description">Estilo jovem e despojado com amarração frontal que permite ajuste personalizado.</p>
+                    <div class="blouse-details">
+                        <span class="blouse-style">Cropped</span>
+                        <span class="blouse-fabric">Malha</span>
+                    </div>
+                    <div class="color-options">
+                        <div class="color-option active" style="background-color: #f8e2e7;" title="Rosa Claro"></div>
+                        <div class="color-option" style="background-color: #D4AF37;" title="Dourado"></div>
+                        <div class="color-option" style="background-color: #2C5530;" title="Verde Escuro"></div>
+                        <div class="color-option" style="background-color: #000000;" title="Preto"></div>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">P</button>
+                        <button class="size-btn active">M</button>
+                        <button class="size-btn">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="blouse-features">
+                        <li>Modelo cropped com amarração</li>
+                        <li>Tecido elástico e confortável</li>
+                        <li>Manga curta</li>
+                        <li>Ideal para looks descontraídos</li>
+                    </ul>
+                    <div class="blouse-price">R$ 79,90</div>
+                    <div class="blouse-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre a Blusa Cropped com Amarração" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Blusa 4 -->
+            <div class="blouse-card" data-category="social,estamapada">
+                <div class="blouse-img" style="background-image: url('https://images.unsplash.com/photo-1594223274512-ad4803739b7c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="blouse-tag">Exclusiva</span>
+                </div>
+                <div class="blouse-content">
+                    <h3 class="blouse-title">Blusa Estampada Floral</h3>
+                    <p class="blouse-description">Estampa floral exclusiva em tecido fluido para um look romântico e sofisticado.</p>
+                    <div class="blouse-details">
+                        <span class="blouse-style">Estampada</span>
+                        <span class="blouse-fabric">Viscose</span>
+                    </div>
+                    <div class="color-options">
+                        <div class="color-option active" style="background: linear-gradient(45deg, #f8e2e7 50%, #2C5530 50%);" title="Rosa e Verde"></div>
+                        <div class="color-option" style="background: linear-gradient(45deg, #ffffff 50%, #722F37 50%);" title="Branco e Vinho"></div>
+                        <div class="color-option" style="background: linear-gradient(45deg, #D4AF37 50%, #000000 50%);" title="Dourado e Preto"></div>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn active">P</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="blouse-features">
+                        <li>Estampa floral exclusiva</li>
+                        <li>Tecido viscose fluido</li>
+                        <li>Manga bufante</li>
+                        <li>Decote V</li>
+                    </ul>
+                    <div class="blouse-price">R$ 99,90</div>
+                    <div class="blouse-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre a Blusa Estampada Floral" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Blusa 5 -->
+            <div class="blouse-card" data-category="casual,manga-longa">
+                <div class="blouse-img" style="background-image: url('https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="blouse-tag">Conforto</span>
+                </div>
+                <div class="blouse-content">
+                    <h3 class="blouse-title">Blusa de Tricô Oversized</h3>
+                    <p class="blouse-description">Conforto máximo em um modelo oversized perfeito para os dias mais frios.</p>
+                    <div class="blouse-details">
+                        <span class="blouse-style">Tricô</span>
+                        <span class="blouse-fabric">Lã</span>
+                    </div>
+                    <div class="color-options">
+                        <div class="color-option active" style="background-color: #f8e2e7;" title="Rosa Claro"></div>
+                        <div class="color-option" style="background-color: #2C5530;" title="Verde Escuro"></div>
+                        <div class="color-option" style="background-color: #8B6B9E;" title="Lilás"></div>
+                        <div class="color-option" style="background-color: #D4AF37;" title="Dourado"></div>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">P</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn">G</button>
+                        <button class="size-btn active">GG</button>
+                    </div>
+                    <ul class="blouse-features">
+                        <li>Modelo oversized</li>
+                        <li>Tricô artesanal</li>
+                        <li>Manga longa</li>
+                        <li>Conforto máximo</li>
+                    </ul>
+                    <div class="blouse-price">R$ 149,90</div>
+                    <div class="blouse-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre a Blusa de Tricô Oversized" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Blusa 6 -->
+            <div class="blouse-card" data-category="social,regata">
+                <div class="blouse-img" style="background-image: url('https://images.unsplash.com/photo-1586796449230-0d23b1292a9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="blouse-tag">Luxo</span>
+                </div>
+                <div class="blouse-content">
+                    <h3 class="blouse-title">Blusa Regata de Seda</h3>
+                    <p class="blouse-description">Elegância e sofisticação em uma blusa regata de seda natural para ocasiões especiais.</p>
+                    <div class="blouse-details">
+                        <span class="blouse-style">Luxo</span>
+                        <span class="blouse-fabric">Seda</span>
+                    </div>
+                    <div class="color-options">
+                        <div class="color-option active" style="background-color: #ffffff;" title="Branco"></div>
+                        <div class="color-option" style="background-color: #000000;" title="Preto"></div>
+                        <div class="color-option" style="background-color: #722F37;" title="Vinho"></div>
+                        <div class="color-option" style="background-color: #1e3a5f;" title="Azul Marinho"></div>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">P</button>
+                        <button class="size-btn active">M</button>
+                        <button class="size-btn">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="blouse-features">
+                        <li>Tecido 100% seda natural</li>
+                        <li>Alças finas elegantes</li>
+                        <li>Caimento fluido perfeito</li>
+                        <li>Acabamento premium</li>
+                    </ul>
+                    <div class="blouse-price">R$ 189,90</div>
+                    <div class="blouse-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre a Blusa Regata de Seda" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Estilos -->
+    <section class="styles-section">
+        <div class="container">
+            <div class="styles-content">
+                <h2 class="styles-title">Estilos para Todos os Momentos</h2>
+                <p class="styles-description">Nossa coleção de blusas oferece variedade e versatilidade para compor looks perfeitos para qualquer ocasião. Do casual ao sofisticado, temos a blusa ideal para você.</p>
+                
+                <div class="styles-grid">
+                    <div class="style-card">
+                        <div class="style-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h3 class="style-name">Casual</h3>
+                        <p class="style-description">Blusas confortáveis e descontraídas para o dia a dia, combinando estilo e praticidade.</p>
+                    </div>
+                    <div class="style-card">
+                        <div class="style-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3 class="style-name">Social</h3>
+                        <p class="style-description">Elegância e sofisticação para o ambiente corporativo e ocasiões formais.</p>
+                    </div>
+                    <div class="style-card">
+                        <div class="style-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="style-name">Especial</h3>
+                        <p class="style-description">Peças exclusivas e diferenciadas para eventos especiais e momentos únicos.</p>
+                    </div>
+                    <div class="style-card">
+                        <div class="style-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="style-name">Colorido</h3>
+                        <p class="style-description">Variedade de cores e estampas para expressar sua personalidade e criatividade.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de CTA -->
+    <section class="cta-section">
+        <div class="container cta-content">
+            <h2 class="cta-title">Encontre Sua Blusa Perfeita</h2>
+            <p class="cta-description">Com tantas opções, cores e estilos, temos certeza que você encontrará a blusa ideal para compor seus looks favoritos. Nossa equipe está pronta para ajudar!</p>
+            <a href="https://wa.me/5591989444963?text=Olá! Gostaria de ajuda para escolher uma blusa" class="btn btn-whatsapp" style="font-size: 1.2rem; padding: 15px 30px;">
+                <i class="fab fa-whatsapp"></i> Consultoria de Estilo
+            </a>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre as blusas Lla Morselle" class="floating-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h4>Lla Morselle</h4>
+                    <p>Oferecemos as melhores roupas e acessórios femininos com qualidade excepcional e estilo incomparável.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/17NTjVLAwq/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/llamorselle?igsh=MTJqZWQ3enJ0eHJiag=="><i class="fab fa-instagram"></i></a>
+                        <a href="https://pin.it/4Aioolpb5"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Comprar</h4>
+                    <ul>
+                        <li><a href="blusa.html">Blusas</a></li>
+                        <li><a href="vestido.html">Vestidos</a></li>
+                        <li><a href="roupas.html">Roupas</a></li>
+                        <li><a href="academia.html">Academia</a></li>
+                        <li><a href="joias.html">Joias</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Informações</h4>
+                    <ul>
+                        <li><a href="termos.html">Sobre Nós</a></li>
+                        <li><a href="termos.html">Trocas e Devoluções</a></li>
+                        <li><a href="termos.html">Entregas</a></li>
+                        <li><a href="termos.html">Política de Privacidade</a></li>
+                        <li><a href="termos.html">Termos e Condições</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Trav. Liberato de castro, 207, Belem/PA</li>
+                        <li><i class="fas fa-phone"></i> (91) 98944-4963</li>
+                        <li><i class="fas fa-envelope"></i> lohanysilva095@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Lla Morselle - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu responsivo
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Filtro de produtos
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const blouseCards = document.querySelectorAll('.blouse-card');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove a classe active de todos os botões
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Adiciona a classe active ao botão clicado
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                
+                blouseCards.forEach(card => {
+                    if (filterValue === 'all') {
+                        card.style.display = 'block';
+                    } else {
+                        const categories = card.getAttribute('data-category').split(',');
+                        if (categories.includes(filterValue)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+        
+        // Seleção de tamanhos
+        const sizeButtons = document.querySelectorAll('.size-btn');
+        
+        sizeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove a classe active de todos os botões no mesmo container
+                const parentContainer = this.closest('.sizes');
+                if (parentContainer) {
+                    parentContainer.querySelectorAll('.size-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Adiciona a classe active ao botão clicado
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Seleção de cores
+        const colorOptions = document.querySelectorAll('.color-option');
+        
+        colorOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove a classe active de todas as opções no mesmo container
+                const parentContainer = this.closest('.color-options');
+                if (parentContainer) {
+                    parentContainer.querySelectorAll('.color-option').forEach(opt => {
+                        opt.classList.remove('active');
+                    });
+                    
+                    // Adiciona a classe active à opção clicada
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Adicionar produto ao texto do WhatsApp
+        document.querySelectorAll('.btn-whatsapp').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productName = this.closest('.blouse-card').querySelector('.blouse-title').textContent;
+                const whatsappURL = `https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre: ${encodeURIComponent(productName)}`;
+                window.open(whatsappURL, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>

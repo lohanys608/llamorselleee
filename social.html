@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roupas Sociais e Elegantes | Lla Morselle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variáveis de cores */
+        :root {
+            --rosa-claro: #f8e2e7;
+            --rosa-medio: #e6b8c9;
+            --rosa-escuro: #d48aa5;
+            --rosa-neutro: #c98396;
+            --cinza-claro: #f9f9f9;
+            --cinza-escuro: #333333;
+            --branco: #ffffff;
+            --whatsapp: #25D366;
+            --dourado: #D4AF37;
+            --vinho: #722F37;
+            --azul-marinho: #1e3a5f;
+        }
+
+        /* Reset e estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--branco);
+            color: var(--cinza-escuro);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--rosa-escuro);
+            color: var(--branco);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background-color: var(--rosa-neutro);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+        .btn-elegante {
+            background-color: var(--dourado);
+        }
+
+        .btn-elegante:hover {
+            background-color: #b8941f;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--branco);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--rosa-neutro);
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .nav-menu a {
+            color: var(--cinza-escuro);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--rosa-escuro);
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-icons i {
+            font-size: 20px;
+            margin-left: 15px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .header-icons i:hover {
+            color: var(--rosa-escuro);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section Elegante */
+        .elegant-hero {
+            background: linear-gradient(to right, rgba(212, 175, 55, 0.8), rgba(114, 47, 55, 0.7)), url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            color: var(--branco);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .elegant-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .elegant-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--branco);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .elegant-hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Filtros */
+        .filters {
+            background-color: var(--cinza-claro);
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background-color: var(--branco);
+            border: 2px solid var(--dourado);
+            color: var(--cinza-escuro);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--dourado);
+            color: var(--branco);
+        }
+
+        /* Grid de Roupas Elegantes */
+        .elegant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .elegant-card {
+            background-color: var(--branco);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .elegant-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .elegant-img {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .elegant-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--dourado);
+            color: var(--branco);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .elegant-content {
+            padding: 25px;
+        }
+
+        .elegant-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--vinho);
+            font-weight: 600;
+        }
+
+        .elegant-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .elegant-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .elegant-occasion, .elegant-fabric {
+            background-color: var(--cinza-claro);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .elegant-occasion {
+            color: var(--vinho);
+            border: 1px solid var(--vinho);
+        }
+
+        .elegant-fabric {
+            color: var(--azul-marinho);
+            border: 1px solid var(--azul-marinho);
+        }
+
+        .elegant-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .elegant-features li {
+            padding: 0.3rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .elegant-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--dourado);
+            font-weight: bold;
+        }
+
+        .fashion-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .fashion-style, .fashion-color {
+            font-style: italic;
+            color: var(--rosa-neutro);
+        }
+
+        .elegant-price {
+            font-weight: bold;
+            color: var(--vinho);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: 'Georgia', serif;
+        }
+
+        .elegant-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Tamanhos */
+        .sizes {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            justify-content: center;
+        }
+
+        .size-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--dourado);
+            background-color: var(--branco);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .size-btn:hover, .size-btn.active {
+            background-color: var(--dourado);
+            color: var(--branco);
+        }
+
+        /* Seção de Elegância */
+        .elegance-section {
+            background: linear-gradient(135deg, var(--cinza-claro) 0%, var(--branco) 100%);
+            padding: 80px 0;
+            margin: 60px 0;
+        }
+
+        .elegance-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .elegance-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--vinho);
+            font-family: 'Georgia', serif;
+        }
+
+        .elegance-description {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .elegance-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .elegance-feature {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: var(--branco);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .elegance-feature:hover {
+            transform: translateY(-10px);
+        }
+
+        .elegance-icon {
+            font-size: 2.5rem;
+            color: var(--dourado);
+            margin-bottom: 20px;
+        }
+
+        .elegance-feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--vinho);
+        }
+
+        .elegance-feature-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Seção de CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--vinho) 0%, var(--azul-marinho) 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: var(--branco);
+            margin: 60px 0;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+        }
+
+        .cta-description {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--whatsapp);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            z-index: 99;
+            transition: all 0.3s ease;
+        }
+
+        .floating-whatsapp:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--cinza-escuro);
+            color: var(--branco);
+            padding: 60px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--rosa-medio);
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--rosa-medio);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--rosa-medio);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            text-align: center;
+            line-height: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--rosa-medio);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--branco);
+                width: 100%;
+                height: calc(100vh - 80px);
+                padding: 20px;
+                transition: all 0.5s ease;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 15px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .elegant-hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .elegant-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .elegance-features {
+                grid-template-columns: 1fr;
+            }
+
+            .elegant-hero {
+                height: 60vh;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .elegant-hero h1 {
+                font-size: 2rem;
+            }
+
+            .elegant-hero p {
+                font-size: 1rem;
+            }
+            
+            .floating-whatsapp {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .cta-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Lla Morselle</a>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="roupas.html" class="active">Roupas</a></li>
+                    <li><a href="blusas.html">Blusas</a></li>
+                    <li><a href="vestido.html">Vestidos</a></li>
+                    <li><a href="academia.html">Academia</a></li>
+                    <li><a href="calçados.html">Calçados</a></li>
+                    <li><a href="joias.html">Joias</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-shopping-bag"></i>
+                <i class="fas fa-user"></i>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Elegante -->
+    <section class="elegant-hero">
+        <div class="container elegant-hero-content">
+            <h1>Coleção Social & Elegante</h1>
+            <p>Sofisticação e classe para momentos especiais. Descubra peças que realçam sua beleza única com elegância atemporal.</p>
+            <a href="#produtos" class="btn btn-elegante">Explorar Coleção</a>
+        </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="filters">
+        <div class="container filter-container">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="social">Social</button>
+            <button class="filter-btn" data-filter="noite">Noite</button>
+            <button class="filter-btn" data-filter="casamento">Casamento</button>
+            <button class="filter-btn" data-filter="alfaiataria">Alfaiataria</button>
+            <button class="filter-btn" data-filter="cocktail">Cocktail</button>
+            <button class="filter-btn" data-filter="luxo">Luxo</button>
+        </div>
+    </section>
+
+    <!-- Grid de Roupas Elegantes -->
+    <section class="container" id="produtos">
+        <div class="elegant-grid">
+            <!-- Produto 1 -->
+            <div class="elegant-card" data-category="social,alfaiataria">
+                <div class="elegant-img" style="background-image: url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="elegant-tag">Executivo</span>
+                </div>
+                <div class="elegant-content">
+                    <h3 class="elegant-title">Conjunto de Alfaiataria Premium</h3>
+                    <p class="elegant-description">Sofisticação e poder em um conjunto impecável para o ambiente corporativo e reuniões importantes.</p>
+                    <div class="elegant-details">
+                        <span class="elegant-occasion">Social/Profissional</span>
+                        <span class="elegant-fabric">Linho Italiano</span>
+                    </div>
+                    <div class="fashion-details">
+                        <span class="fashion-style">Blazer + Calça</span>
+                        <span class="fashion-color">Cores: Preto, Azul Marinho, Bege</span>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">P</button>
+                        <button class="size-btn active">M</button>
+                        <button class="size-btn">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="elegant-features">
+                        <li>Blazer estruturado com forro de seda</li>
+                        <li>Calça de cintura alta e caimento perfeito</li>
+                        <li>Tecido premium antiamassado</li>
+                        <li>Acabamento impecável</li>
+                    </ul>
+                    <div class="elegant-price">R$ 489,90</div>
+                    <div class="elegant-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre o Conjunto de Alfaiataria Premium" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 2 -->
+            <div class="elegant-card" data-category="noite,luxo">
+                <div class="elegant-img" style="background-image: url('https://images.unsplash.com/photo-1566479179816-d0e7b3e5b263?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="elegant-tag">Luxo</span>
+                </div>
+                <div class="elegant-content">
+                    <h3 class="elegant-title">Vestido Longo de Seda Pura</h3>
+                    <p class="elegant-description">Elegância máxima para eventos especiais com caimento fluido e sofisticação incomparável.</p>
+                    <div class="elegant-details">
+                        <span class="elegant-occasion">Noite/Gala</span>
+                        <span class="elegant-fabric">Seda Natural</span>
+                    </div>
+                    <div class="fashion-details">
+                        <span class="fashion-style">Longo Fluido</span>
+                        <span class="fashion-color">Cores: Preto, Borgonha, Verde Jade</span>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">P</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn active">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="elegant-features">
+                        <li>Tecido nobre de seda 100% natural</li>
+                        <li>Decote drapeado com detalhes em chiffon</li>
+                        <li>Costas abertas com laço elegante</li>
+                        <li>Exclusivo e atemporal</li>
+                    </ul>
+                    <div class="elegant-price">R$ 759,90</div>
+                    <div class="elegant-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre o Vestido Longo de Seda Pura" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 3 -->
+            <div class="elegant-card" data-category="cocktail,noite">
+                <div class="elegant-img" style="background-image: url('https://images.unsplash.com/photo-1585487000113-7e7f6da12a4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="elegant-tag">Cocktail</span>
+                </div>
+                <div class="elegant-content">
+                    <h3 class="elegant-title">Vestido Cocktail com Bordados</h3>
+                    <p class="elegant-description">Perfeito para festas e eventos sociais, com detalhes em bordado que chamam atenção.</p>
+                    <div class="elegant-details">
+                        <span class="elegant-occasion">Cocktail/Festa</span>
+                        <span class="elegant-fabric">Cetim Francês</span>
+                    </div>
+                    <div class="fashion-details">
+                        <span class="fashion-style">Midi Ajustado</span>
+                        <span class="fashion-color">Cores: Preto, Azul Royal, Vermelho</span>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">P</button>
+                        <button class="size-btn active">M</button>
+                        <button class="size-btn">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="elegant-features">
+                        <li>Bordados artesanais em fio dourado</li>
+                        <li>Comprimento midi com fenda lateral</li>
+                        <li>Decote assimétrico drapeado</li>
+                        <li>Caimento perfeito e ajustado</li>
+                    </ul>
+                    <div class="elegant-price">R$ 389,90</div>
+                    <div class="elegant-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre o Vestido Cocktail com Bordados" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 4 -->
+            <div class="elegant-card" data-category="casamento,luxo">
+                <div class="elegant-img" style="background-image: url('https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="elegant-tag">Noiva</span>
+                </div>
+                <div class="elegant-content">
+                    <h3 class="elegant-title">Vestido de Noiva A-Line com Renda</h3>
+                    <p class="elegant-description">Sonho de toda noiva realizado com detalhes em renda francesa e caimento perfeito.</p>
+                    <div class="elegant-details">
+                        <span class="elegant-occasion">Casamento</span>
+                        <span class="elegant-fabric">Renda Francesa</span>
+                    </div>
+                    <div class="fashion-details">
+                        <span class="fashion-style">A-Line Princess</span>
+                        <span class="fashion-color">Marfim, Branco Puro</span>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn active">P</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="elegant-features">
+                        <li>Silhueta A-line com cauda removível</li>
+                        <li>Renda francesa com aplicações de pérolas</li>
+                        <li>Decote coração com tule ilusion</li>
+                        <li>Corpete estruturado com fechamento invisível</li>
+                    </ul>
+                    <div class="elegant-price">R$ 2.899,90</div>
+                    <div class="elegant-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre o Vestido de Noiva A-Line com Renda" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 5 -->
+            <div class="elegant-card" data-category="social,alfaiataria">
+                <div class="elegant-img" style="background-image: url('https://images.unsplash.com/photo-1582418702059-97ebafb35d09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="elegant-tag">Executivo</span>
+                </div>
+                <div class="elegant-content">
+                    <h3 class="elegant-title">Blazer Estruturado de Alta Costura</h3>
+                    <p class="elegant-description">Poder e elegância em um blazer que valoriza sua silhueta profissionalmente.</p>
+                    <div class="elegant-details">
+                        <span class="elegant-occasion">Social/Profissional</span>
+                        <span class="elegant-fabric">Lã Merino</span>
+                    </div>
+                    <div class="fashion-details">
+                        <span class="fashion-style">Blazer Reto</span>
+                        <span class="fashion-color">Cores: Preto, Cinza, Azul Marinho</span>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">P</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn active">G</button>
+                        <button class="size-btn">GG</button>
+                    </div>
+                    <ul class="elegant-features">
+                        <li>Estrutura impecável com ombreiras discretas</li>
+                        <li>Forro de seda com estampa exclusiva</li>
+                        <li>Botões dourados banhados a ouro</li>
+                        <li>Caimento perfeito e atemporal</li>
+                    </ul>
+                    <div class="elegant-price">R$ 329,90</div>
+                    <div class="elegant-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre o Blazer Estruturado de Alta Costura" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 6 -->
+            <div class="elegant-card" data-category="noite,luxo">
+                <div class="elegant-img" style="background-image: url('https://images.unsplash.com/photo-1594223274512-ad4803739b7c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <span class="elegant-tag">Gala</span>
+                </div>
+                <div class="elegant-content">
+                    <h3 class="elegant-title">Vestido de Gala com Aplicações</h3>
+                    <p class="elegant-description">Para eventos de gala, com aplicações de cristais e caimento deslumbrante.</p>
+                    <div class="elegant-details">
+                        <span class="elegant-occasion">Noite/Gala</span>
+                        <span class="elegant-fabric">Chiffon Italiano</span>
+                    </div>
+                    <div class="fashion-details">
+                        <span class="fashion-style">Longo Empire</span>
+                        <span class="fashion-color">Cores: Preto, Verde Esmeralda, Azul Royal</span>
+                    </div>
+                    <div class="sizes">
+                        <button class="size-btn">P</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn">G</button>
+                        <button class="size-btn active">GG</button>
+                    </div>
+                    <ul class="elegant-features">
+                        <li>Aplicações de cristais Swarovski</li>
+                        <li>Tecido fluido com drapeados assimétricos</li>
+                        <li>Decote drapeado com alças finas</li>
+                        <li>Exclusivo e deslumbrante</li>
+                    </ul>
+                    <div class="elegant-price">R$ 899,90</div>
+                    <div class="elegant-actions">
+                        <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre o Vestido de Gala com Aplicações" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar via WhatsApp
+                        </a>
+                        <button class="btn">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Elegância -->
+    <section class="elegance-section">
+        <div class="container">
+            <div class="elegance-content">
+                <h2 class="elegance-title">Elegância que Transforma Momentos</h2>
+                <p class="elegance-description">Nossa coleção social e elegante foi cuidadosamente selecionada para mulheres que valorizam sofisticação, qualidade e estilo atemporal. Cada peça é pensada para realçar sua beleza única em momentos especiais, com atenção aos detalhes que fazem a diferença.</p>
+                
+                <div class="elegance-features">
+                    <div class="elegance-feature">
+                        <div class="elegance-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3 class="elegance-feature-title">Qualidade Premium</h3>
+                        <p class="elegance-feature-description">Tecidos selecionados internacionalmente e acabamentos impecáveis para durabilidade e conforto incomparáveis.</p>
+                    </div>
+                    <div class="elegance-feature">
+                        <div class="elegance-icon">
+                            <i class="fas fa-ruler-combined"></i>
+                        </div>
+                        <h3 class="elegance-feature-title">Caimento Perfeito</h3>
+                        <p class="elegance-feature-description">Modelagens que valorizam sua silhueta e proporcionam conforto durante todo o evento ou dia de trabalho.</p>
+                    </div>
+                    <div class="elegance-feature">
+                        <div class="elegance-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="elegance-feature-title">Exclusividade</h3>
+                        <p class="elegance-feature-description">Peças únicas e designs sofisticados para mulheres que se destacam pela elegância e personalidade.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de CTA -->
+    <section class="cta-section">
+        <div class="container cta-content">
+            <h2 class="cta-title">Pronta para Brilhar?</h2>
+            <p class="cta-description">Descubra a peça perfeita para seu próximo evento especial. Nossa equipe está pronta para ajudar você a encontrar o look ideal que realçará sua beleza única.</p>
+            <a href="https://wa.me/5591989444963?text=Olá! Gostaria de ajuda para escolher uma roupa social e elegante" class="btn btn-whatsapp" style="font-size: 1.2rem; padding: 15px 30px;">
+                <i class="fab fa-whatsapp"></i> Consultoria de Estilo
+            </a>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre a coleção elegante Lla Morselle" class="floating-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h4>Lla Morselle</h4>
+                    <p>Oferecemos as melhores roupas e acessórios femininos com qualidade excepcional e estilo incomparável.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/17NTjVLAwq/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/llamorselle?igsh=MTJqZWQ3enJ0eHJiag=="><i class="fab fa-instagram"></i></a>
+                        <a href="https://pin.it/4Aioolpb5"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Comprar</h4>
+                    <ul>
+                        <li><a href="roupas.html">Roupas</a></li>
+                        <li><a href="vestidos.html">Vestidos</a></li>
+                        <li><a href="blusas.html">Blusas</a></li>
+                        <li><a href="academia.html">Academia</a></li>
+                        <li><a href="joias.html">Joias</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Informações</h4>
+                    <ul>
+                        <li><a href="termos.html">Sobre Nós</a></li>
+                        <li><a href="termos.html">Trocas e Devoluções</a></li>
+                        <li><a href="termos.html">Entregas</a></li>
+                        <li><a href="termos.html">Política de Privacidade</a></li>
+                        <li><a href="termos.html">Termos e Condições</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Trav. Liberato de castro, 207, Belem/PA</li>
+                        <li><i class="fas fa-phone"></i> (91) 98944-4963</li>
+                        <li><i class="fas fa-envelope"></i> lohanysilva095@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Lla Morselle - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu responsivo
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Filtro de produtos
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const elegantCards = document.querySelectorAll('.elegant-card');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove a classe active de todos os botões
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Adiciona a classe active ao botão clicado
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                
+                elegantCards.forEach(card => {
+                    if (filterValue === 'all') {
+                        card.style.display = 'block';
+                    } else {
+                        const categories = card.getAttribute('data-category').split(',');
+                        if (categories.includes(filterValue)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+        
+        // Seleção de tamanhos
+        const sizeButtons = document.querySelectorAll('.size-btn');
+        
+        sizeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove a classe active de todos os botões no mesmo container
+                const parentContainer = this.closest('.sizes');
+                if (parentContainer) {
+                    parentContainer.querySelectorAll('.size-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Adiciona a classe active ao botão clicado
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Adicionar produto ao texto do WhatsApp
+        document.querySelectorAll('.btn-whatsapp').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productName = this.closest('.elegant-card').querySelector('.elegant-title').textContent;
+                const whatsappURL = `https://wa.me/5591989444963?text=Olá! Gostaria de mais informações sobre: ${encodeURIComponent(productName)}`;
+                window.open(whatsappURL, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
